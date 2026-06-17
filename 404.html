@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF8F3">
+<title>Tiệm Nhà Mình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF8F3; --surface:#FFFFFF; --ink:#3D2B2E; --ink-soft:#8A7A7C; --line:#F0E4DC;
+    --primary:#F76C5E; --primary-dark:#E0513F; --primary-soft:#FDE7E3;
+    --in:#2E9E7B; --in-soft:#E5F4EE; --out:#E0513F; --out-soft:#FDEAE7;
+    --stock:#E0973A; --stock-soft:#FBF0DF;
+    --shadow:0 6px 22px rgba(61,43,46,.10); --shadow-sm:0 2px 8px rgba(61,43,46,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;}
+  .wrap{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:96px;}
+
+  header{position:sticky;top:0;z-index:30;background:var(--bg);padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between;padding-top:max(14px,env(safe-area-inset-top));}
+  .shopname{font-family:'Baloo 2';font-weight:700;font-size:20px;line-height:1;}
+  .lang-btn{border:none;border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);font-family:'Baloo 2';font-weight:700;font-size:13px;padding:0 14px;height:40px;cursor:pointer;color:var(--ink);}
+  .lang-btn:active{transform:scale(.94);}
+  main{padding:4px 16px 0;}
+
+  /* home */
+  .hero{background:linear-gradient(135deg,#FFFFFF,#FFF4EE);border-radius:26px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:12px;}
+  .hero .k{font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .hero .v{font-family:'Baloo 2';font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-1px;margin:6px 0 2px;}
+  .hero .v.pos{color:var(--in);} .hero .v.neg{color:var(--out);}
+  .hero .f{font-size:12px;color:var(--ink-soft);}
+  .row2{display:flex;gap:12px;margin-bottom:12px;}
+  .stat{flex:1;background:var(--surface);border-radius:20px;padding:15px 16px;box-shadow:var(--shadow-sm);border:1px solid var(--line);min-width:0;}
+  .stat .k{font-size:11.5px;color:var(--ink-soft);font-weight:600;line-height:1.3;}
+  .stat .v{font-family:'Baloo 2';font-weight:700;font-size:20px;margin-top:5px;letter-spacing:-.5px;}
+  .stat .v.in{color:var(--in);} .stat .v.out{color:var(--out);} .stat .v.stk{color:var(--stock);} .stat .v.pri{color:var(--primary);}
+  .marbar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow-sm);margin-bottom:12px;}
+  .marbar .top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);font-weight:600;margin-bottom:8px;}
+  .marbar .bar{height:24px;border-radius:8px;background:var(--stock-soft);overflow:hidden;display:flex;}
+  .marbar .bar i{background:var(--stock);height:100%;display:block;}
+  .marbar .lg{display:flex;gap:16px;font-size:11.5px;color:var(--ink-soft);margin-top:9px;font-weight:500;}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px;}
+  .note{font-size:12px;color:var(--ink-soft);text-align:center;margin:6px 4px 14px;line-height:1.55;}
+
+  /* size chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:30px;padding:8px 16px;font-weight:600;font-size:13px;color:var(--ink-soft);cursor:pointer;}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .size-head{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 12px;}
+  .size-head h2{font-family:'Baloo 2';font-weight:700;font-size:17px;margin:0;display:flex;align-items:center;gap:8px;}
+  .size-head .sz-tag{background:var(--stock-soft);color:#9A7330;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;}
+  .send-cat{border:none;background:var(--in-soft);color:var(--in);font-family:'Baloo 2';font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:30px;cursor:pointer;}
+  .send-cat:active{transform:scale(.96);}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .card{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line);cursor:pointer;position:relative;}
+  .card:active{transform:scale(.97);}
+  .card .ph{aspect-ratio:1;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;}
+  .card .ph img{width:100%;height:100%;object-fit:cover;}
+  .card .body{padding:10px 12px 12px;}
+  .card .nt{font-weight:500;font-size:12px;color:var(--ink-soft);margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:15px;}
+  .card .pr{font-family:'Baloo 2';font-weight:700;font-size:17px;color:var(--primary);}
+  .card .qty{font-size:11px;color:var(--ink-soft);margin-top:3px;font-weight:500;}
+  .card .qty.out{color:var(--primary-dark);font-weight:600;}
+  .badge{position:absolute;top:8px;left:8px;background:var(--stock);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;box-shadow:var(--shadow-sm);}
+  .badge.soldout{background:var(--ink-soft);}
+  .share-fab{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.92);border:none;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:var(--shadow-sm);}
+
+  .empty{text-align:center;padding:46px 24px;}
+  .empty .e{font-size:54px;margin-bottom:14px;}
+  .empty h3{font-family:'Baloo 2';font-size:19px;margin:0 0 8px;}
+  .empty p{color:var(--ink-soft);font-size:13.5px;line-height:1.55;margin:0 0 20px;}
+
+  /* bankbook */
+  .balance-card{background:linear-gradient(135deg,#FFFFFF,#FFF4EE);border-radius:26px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:14px;}
+  .balance-card .k{font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .balance-card .v{font-family:'Baloo 2';font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-1px;margin-top:6px;}
+  .balance-card .v.pos{color:var(--in);} .balance-card .v.neg{color:var(--out);}
+  .ledger-h{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px;}
+  .ledger-h h2{font-family:'Baloo 2';font-weight:700;font-size:18px;margin:0;}
+  .li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;}
+  .li .li-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto;}
+  .li-ic.in{background:var(--in-soft);} .li-ic.out{background:var(--out-soft);}
+  .li-main{flex:1;min-width:0;}
+  .li-nm{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .li-meta{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .li-amt{font-family:'Baloo 2';font-weight:700;font-size:15px;white-space:nowrap;}
+  .li-amt.in{color:var(--in);} .li-amt.out{color:var(--out);}
+  .li-x{border:none;background:none;color:var(--ink-soft);font-size:18px;cursor:pointer;padding:4px 2px 4px 6px;}
+
+  /* sheet */
+  .overlay{position:fixed;inset:0;background:rgba(61,43,46,.42);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:8px 20px 26px;padding-bottom:max(26px,env(safe-area-inset-bottom));animation:slideup .26s cubic-bezier(.16,1,.3,1);max-height:94vh;overflow-y:auto;}
+  @keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .grip{width:42px;height:5px;background:var(--line);border-radius:10px;margin:6px auto 16px;}
+  .sheet h3{font-family:'Baloo 2';font-weight:700;font-size:20px;margin:0 0 4px;}
+  .sheet .sub{color:var(--ink-soft);font-size:13px;margin:0 0 18px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;}
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;font-family:'Be Vietnam Pro';background:var(--surface);color:var(--ink);font-weight:600;}
+  .field input:focus{outline:none;border-color:var(--primary);}
+  .field .hint{font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-weight:500;}
+  .two{display:flex;gap:12px;} .two .field{flex:1;}
+  .size-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .size-pick .sp{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;font-family:'Baloo 2';color:var(--ink-soft);cursor:pointer;}
+  .size-pick .sp.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .photo-pick{display:flex;align-items:center;gap:14px;}
+  .photo-pick .prev{width:74px;height:74px;border-radius:18px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line);}
+  .photo-pick .prev img{width:100%;height:100%;object-fit:cover;}
+  .photo-pick .pbtn{flex:1;}
+  .stepper{display:flex;align-items:center;gap:14px;}
+  .stepper button{width:54px;height:54px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);font-size:26px;font-family:'Baloo 2';color:var(--primary);cursor:pointer;}
+  .stepper button:active{transform:scale(.92);}
+  .stepper .num{font-family:'Baloo 2';font-weight:800;font-size:34px;min-width:60px;text-align:center;}
+
+  .btn{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-family:'Baloo 2';font-weight:700;font-size:17px;cursor:pointer;text-align:center;}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(247,108,94,.35);}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-in{background:var(--in);color:#fff;box-shadow:0 4px 14px rgba(46,158,123,.3);}
+  .btn-soft{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);}
+  .btn-gift{background:var(--in-soft);color:var(--in);border:1.5px solid #C5E6D9;}
+  .btn-danger{background:var(--out-soft);color:var(--out);border:1.5px solid #F6CFC9;}
+  .btn+.btn{margin-top:10px;}
+  .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:18px;}
+  .seg button{flex:1;border:none;background:none;padding:12px;border-radius:10px;font-family:'Baloo 2';font-weight:700;font-size:14px;color:var(--ink-soft);cursor:pointer;}
+  .seg button.on-in{background:var(--in);color:#fff;}
+  .seg button.on-out{background:var(--out);color:#fff;}
+  .seg button.on-p{background:var(--primary);color:#fff;}
+
+  /* catalog picker */
+  .pick-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:9px;cursor:pointer;}
+  .pick-row.on{border-color:var(--in);background:var(--in-soft);}
+  .pick-row .pr-ph{width:46px;height:46px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;flex:0 0 auto;}
+  .pick-row .pr-ph img{width:100%;height:100%;object-fit:cover;}
+  .pick-row .pr-main{flex:1;min-width:0;}
+  .pick-row .pr-pr{font-family:'Baloo 2';font-weight:700;font-size:15px;color:var(--primary);}
+  .pick-row .pr-nt{font-size:11.5px;color:var(--ink-soft);}
+  .pick-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex:0 0 auto;}
+  .pick-row.on .pick-check{background:var(--in);border-color:var(--in);}
+
+  .share-prev{width:100%;border-radius:18px;border:1px solid var(--line);margin-bottom:18px;background:var(--surface);}
+  .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,248,243,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);}
+  nav button{flex:1;border:none;background:none;padding:11px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-soft);font-family:'Be Vietnam Pro';font-weight:600;font-size:11px;cursor:pointer;}
+  nav button .ni{font-size:22px;transition:transform .15s;}
+  nav button.on{color:var(--primary);}
+  nav button.on .ni{transform:translateY(-2px) scale(1.08);}
+
+  .toast{position:fixed;bottom:108px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;font-weight:600;z-index:60;box-shadow:var(--shadow);max-width:88%;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="shopname" id="shopName">Tiệm Nhà Mình</div>
+    <button class="lang-btn" id="langBtn">VI</button>
+  </header>
+  <main id="app"></main>
+  <nav>
+    <button data-tab="home" class="on"><span class="ni">🏠</span><span data-t="nav_home">Trang chủ</span></button>
+    <button data-tab="prod"><span class="ni">🛍️</span><span data-t="nav_prod">Sản phẩm</span></button>
+    <button data-tab="book"><span class="ni">📒</span><span data-t="nav_book">Sổ thu chi</span></button>
+    <button data-tab="set"><span class="ni">⚙️</span><span data-t="nav_set">Cài đặt</span></button>
+  </nav>
+</div>
+<input type="file" id="filePick" accept="image/*" capture="environment" style="display:none">
+
+<script>
+/* ===== i18n ===== */
+const I18N={
+ vi:{nav_home:"Trang chủ",nav_prod:"Sản phẩm",nav_book:"Sổ thu chi",nav_set:"Cài đặt",
+  /* home */
+  profit_est:"Đã lời (ước tính)",profit_f:"Số dư + vốn hàng tồn",
+  cash_bal:"Số dư (tiền mặt)",stock_cost:"Vốn hàng tồn",
+  stock_sale:"Bán hết được",stock_units:"Số lượng tồn",
+  units_fmt:"{u} cái · {k} mẫu",
+  home_note:"Tiền mặt + tiền trong hàng = tiền lời. Bán xong nhập tiếp nên tiền mặt không dồn, nhưng vẫn đang có lời.",
+  mar_cost:"Vốn",mar_profit:"Lời nếu bán hết",
+  home_empty:"Đăng mẫu đầu tiên ở tab Sản phẩm để bắt đầu 💛",
+  /* products */
+  all:"Tất cả",register:"Đăng mẫu mới",send_catalog:"📤 Gửi size này",
+  empty_t:"Chưa có mẫu nào",empty_p:"Đăng mẫu đầu tiên. Chọn size, chụp ảnh, nhập giá là xong.",empty_btn:"➕ Đăng mẫu đầu tiên",
+  left:"Còn",out:"Hết",
+  new_item:"Đăng mẫu mới",edit_item:"Sửa mẫu",size:"Size",size_hint:"Chọn nhanh hoặc tự nhập",
+  photo:"Ảnh",take_photo:"📷 Chụp / chọn ảnh",
+  price:"Giá bán",cost:"Giá vốn (nhập)",stock:"Số lượng",
+  note:"Ghi chú (không bắt buộc)",note_ph:"đặc điểm, ghi nhớ…",
+  save:"Lưu",saveedit:"Lưu",
+  need_price:"Hãy nhập giá bán",need_size:"Hãy chọn size",
+  added_toast:"Đã đăng ✓",saved_toast:"Đã lưu ✓",
+  act_sell:"💰 Đã bán",act_share:"📤 Gửi cho khách",act_addstock:"➕ Thêm vào kho",act_edit:"✏️ Sửa",act_del:"🗑️ Xoá",
+  confirm_del:"Xoá mẫu này?",deleted_toast:"Đã xoá",
+  addstock_q:"Thêm bao nhiêu cái?",stock_toast:"Đã thêm kho ✓",
+  sell_title:"Bán mẫu này",qty:"Số lượng",price_lbl:"Giá bán (1 cái)",price_hint:"Giảm giá thì sửa nhỏ lại",
+  btn_sell:"Bán",btn_gift:"Tặng (cho không)",sold_toast:"Đã bán ✓",gift_toast:"Đã tặng ✓",sold_out:"Hết hàng rồi",
+  /* catalog picker */
+  pick_t:"Chọn mẫu để gửi",pick_p:"Bấm để bỏ mẫu không cần",send_n:"Gửi",none_sel:"Chọn ít nhất 1 mẫu",
+  /* share */
+  share_t:"Gửi cho khách",share_p:"Gửi ảnh này vào TikTok / Facebook / 당근",share_btn:"📤 Gửi ngay",save_img:"💾 Lưu ảnh",done:"Xong",
+  catalog_of:"Catalog size",making:"Đang tạo ảnh…",contact:"Nhắn để đặt nhé!",
+  /* bankbook */
+  balance:"Số dư hiện tại",in_m:"Tiền vào tháng này",out_m:"Tiền ra tháng này",
+  ledger:"Thu chi",ledger_empty:"Chưa có ghi chép nào.",
+  add_money:"Ghi tiền ra / vào",mtype:"Loại",m_in:"Tiền vào (bán)",m_out:"Tiền ra (nhập)",
+  amount:"Số tiền",memo:"Ghi chú",memo_buy:"VD: nhập hàng chợ sỉ",memo_in:"VD: bán thêm",
+  saved2:"Đã ghi ✓",del_line:"Xoá dòng này?",
+  /* settings */
+  set_title:"Cài đặt",set_lang:"Ngôn ngữ",set_cur:"Tiền tệ",set_shop:"Tên cửa hàng",
+  set_dcost:"Giá vốn mặc định",set_dcost_h:"Tự điền khi đăng mẫu mới. Khác thì sửa lại.",
+  set_data:"Dữ liệu",set_backup:"💾 Lưu dự phòng (tải file)",set_restore:"📂 Khôi phục từ file",
+  set_backup_h:"Nên lưu dự phòng thường xuyên. Xoá lịch sử trình duyệt sẽ mất dữ liệu.",
+  set_reset:"🗑️ Xoá hết dữ liệu",confirm_reset:"Xoá TẤT CẢ? Không lấy lại được. Nên lưu dự phòng trước.",
+  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết"},
+ ko:{nav_home:"홈",nav_prod:"상품",nav_book:"통장",nav_set:"설정",
+  profit_est:"지금까지 번 돈 (대략)",profit_f:"통장 잔액 + 재고 매입가",
+  cash_bal:"통장 잔액 (현금)",stock_cost:"재고 매입가",
+  stock_sale:"다 팔면",stock_units:"재고 수량",
+  units_fmt:"{u}개 · {k}종류",
+  home_note:"현금 + 재고에 묶인 돈 = 번 돈. 팔면 또 사입하니 현금은 안 쌓여도 돈은 벌고 있어요.",
+  mar_cost:"매입가",mar_profit:"다 팔면 남는 마진",
+  home_empty:"상품 탭에서 첫 상품을 등록하면 시작돼요 💛",
+  all:"전체",register:"새 상품 등록",send_catalog:"📤 이 사이즈 보내기",
+  empty_t:"아직 상품이 없어요",empty_p:"첫 상품을 등록하세요. 사이즈 고르고 사진 찍고 가격만 넣으면 끝.",empty_btn:"➕ 첫 상품 등록",
+  left:"남음",out:"품절",
+  new_item:"새 상품 등록",edit_item:"상품 수정",size:"사이즈",size_hint:"빠른 선택 또는 직접 입력",
+  photo:"사진",take_photo:"📷 사진 찍기 / 선택",
+  price:"판매가",cost:"매입가 (사입)",stock:"재고 수량",
+  note:"비고 (선택)",note_ph:"특징·참고사항…",
+  save:"등록",saveedit:"저장",
+  need_price:"판매가를 입력하세요",need_size:"사이즈를 선택하세요",
+  added_toast:"등록됨 ✓",saved_toast:"저장됨 ✓",
+  act_sell:"💰 판매됨",act_share:"📤 손님에게 보내기",act_addstock:"➕ 재고 추가",act_edit:"✏️ 수정",act_del:"🗑️ 삭제",
+  confirm_del:"이 상품을 삭제할까요?",deleted_toast:"삭제됨",
+  addstock_q:"몇 개 추가할까요?",stock_toast:"재고 추가됨 ✓",
+  sell_title:"이 상품 판매",qty:"수량",price_lbl:"판매가 (1개)",price_hint:"할인하면 낮춰서 입력",
+  btn_sell:"판매",btn_gift:"증정(무료)",sold_toast:"판매됨 ✓",gift_toast:"증정됨 ✓",sold_out:"재고가 없어요",
+  pick_t:"보낼 상품 고르기",pick_p:"뺄 상품을 눌러서 해제하세요",send_n:"보내기",none_sel:"하나 이상 선택하세요",
+  share_t:"손님에게 보내기",share_p:"TikTok / Facebook / 당근 채팅에 이 이미지를 보내세요",share_btn:"📤 지금 보내기",save_img:"💾 이미지 저장",done:"완료",
+  catalog_of:"사이즈 카탈로그",making:"이미지 만드는 중…",contact:"주문은 메시지 주세요!",
+  balance:"현재 잔액",in_m:"이번 달 입금",out_m:"이번 달 출금",
+  ledger:"입출금 내역",ledger_empty:"아직 기록이 없어요.",
+  add_money:"입금 / 출금 기록",mtype:"종류",m_in:"입금 (매출)",m_out:"출금 (사입)",
+  amount:"금액",memo:"메모",memo_buy:"예: 동대문 사입",memo_in:"예: 추가 판매",
+  saved2:"기록됨 ✓",del_line:"이 기록을 지울까요?",
+  set_title:"설정",set_lang:"언어",set_cur:"통화",set_shop:"가게 이름",
+  set_dcost:"기본 매입가",set_dcost_h:"새 상품 등록할 때 자동으로 채워져요. 다르면 그때 수정.",
+  set_data:"데이터",set_backup:"💾 백업 저장 (파일 다운로드)",set_restore:"📂 파일에서 복원",
+  set_backup_h:"자주 백업하세요. 브라우저 기록을 지우면 데이터가 사라집니다.",
+  set_reset:"🗑️ 전체 삭제",confirm_reset:"모두 삭제할까요? 복구 불가. 먼저 백업하세요.",
+  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제"}
+};
+const SIZES=['Newborn','70','80','90','100','110','120','130'];
+
+/* ===== state ===== */
+const KEY='bbtracker_v3';
+let S=load();
+function blank(){return {products:[],ledger:[],settings:{lang:'vi',currency:'₩',shop:'',defaultCost:0}};}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return normalize(d);}catch(e){}
+  const m=migrate();if(m)return normalize(m);
+  return blank();
+}
+function normalize(d){
+  d.products=Array.isArray(d.products)?d.products:[];
+  d.ledger=Array.isArray(d.ledger)?d.ledger:[];
+  d.settings=Object.assign({lang:'vi',currency:'₩',shop:'',defaultCost:0},d.settings||{});
+  d.products.forEach(p=>{
+    if(typeof p.qty!=='number')p.qty=0;
+    if(typeof p.cost!=='number')p.cost=0;
+    if(typeof p.price!=='number')p.price=0;
+    if(p.note===undefined)p.note=p.name||'';
+    if(!p.size)p.size='-';
+  });
+  return d;
+}
+function migrate(){
+  try{
+    const v2=JSON.parse(localStorage.getItem('bbtracker_v2'));
+    if(v2&&v2.products){return {products:v2.products.map(p=>({id:p.id,size:p.size||'-',cost:0,price:p.price||0,qty:typeof p.qty==='number'?p.qty:0,note:p.name||'',photo:p.photo,createdAt:p.createdAt||Date.now()})),ledger:v2.ledger||[],settings:Object.assign({defaultCost:0},v2.settings||{})};}
+  }catch(e){}
+  try{
+    const v1=JSON.parse(localStorage.getItem('bbtracker_v1'));
+    if(v1&&v1.products){
+      const products=v1.products.map(p=>({id:p.id,size:'-',cost:p.cost||0,price:p.price||0,qty:typeof p.qty==='number'?p.qty:0,note:p.name||'',photo:p.photo,createdAt:p.createdAt||Date.now()}));
+      const ledger=[];
+      (v1.sales||[]).forEach(s=>ledger.push({id:s.id,type:'in',amount:s.isGift?0:s.price*s.qty,memo:s.name,ts:s.ts,productId:s.productId,qty:s.qty}));
+      (v1.purchases||[]).forEach(p=>ledger.push({id:p.id,type:'out',amount:p.cost*p.qty,memo:'사입',ts:p.ts}));
+      return {products,ledger,settings:Object.assign({defaultCost:0},v1.settings||{})};
+    }
+  }catch(e){}
+  return null;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('⚠️ '+(S.settings.lang==='ko'?'저장 오류':'Lưu lỗi'));}}
+function t(k){return (I18N[S.settings.lang]||I18N.vi)[k]||k;}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function fmt(n){n=Math.round(n||0);const c=S.settings.currency;const s=Math.abs(n).toLocaleString('en-US');return (n<0?'-':'')+(c==='₫'?s+'₫':'₩'+s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function shopName(){return S.settings.shop||(S.settings.lang==='ko'?'우리 가게':'Tiệm Nhà Mình');}
+function inMonth(ts){const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();}
+
+/* ===== compute ===== */
+function calc(){
+  let tin=0,tout=0,min=0,mout=0;
+  for(const e of S.ledger){
+    if(e.type==='in'){tin+=e.amount;if(inMonth(e.ts))min+=e.amount;}
+    else{tout+=e.amount;if(inMonth(e.ts))mout+=e.amount;}
+  }
+  let sc=0,ss=0,units=0;
+  for(const p of S.products){sc+=p.qty*p.cost;ss+=p.qty*p.price;units+=p.qty;}
+  const bal=tin-tout;
+  return {bal,tin,tout,min,mout,stockCost:sc,stockSale:ss,units,kinds:S.products.length,profit:bal+sc};
+}
+
+/* ===== render ===== */
+let tab='home', filterSize='ALL';
+const app=document.getElementById('app');
+function applyStatic(){document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.getElementById('langBtn').textContent=S.settings.lang.toUpperCase();document.documentElement.lang=S.settings.lang;document.getElementById('shopName').textContent=shopName();}
+function render(){applyStatic();({home:renderHome,prod:renderProd,book:renderBook,set:renderSet}[tab]||renderHome)();}
+
+function renderHome(){
+  const c=calc();
+  if(!S.products.length&&!S.ledger.length){
+    app.innerHTML=`<div class="empty"><div class="e">🏠</div><h3>${esc(shopName())}</h3><p>${t('home_empty')}</p></div>`;return;
+  }
+  let mp=0;if(c.stockSale>0)mp=Math.round(Math.max(0,c.stockSale-c.stockCost)/c.stockSale*100);
+  const units=t('units_fmt').replace('{u}',c.units).replace('{k}',c.kinds);
+  app.innerHTML=`
+    <div class="hero"><div class="k">🌱 ${t('profit_est')}</div>
+      <div class="v ${c.profit<0?'neg':'pos'}">${fmt(c.profit)}</div><div class="f">${t('profit_f')}</div></div>
+    <div class="row2">
+      <div class="stat"><div class="k">💵 ${t('cash_bal')}</div><div class="v ${c.bal<0?'out':'in'}">${fmt(c.bal)}</div></div>
+      <div class="stat"><div class="k">📦 ${t('stock_cost')}</div><div class="v stk">${fmt(c.stockCost)}</div></div>
+    </div>
+    <div class="row2">
+      <div class="stat"><div class="k">🏷️ ${t('stock_sale')}</div><div class="v pri">${fmt(c.stockSale)}</div></div>
+      <div class="stat"><div class="k">🧺 ${t('stock_units')}</div><div class="v">${units}</div></div>
+    </div>
+    <div class="marbar"><div class="top"><span>${t('mar_cost')} ${fmt(c.stockCost)}</span><span>${t('stock_sale')} ${fmt(c.stockSale)}</span></div>
+      <div class="bar"><i style="width:${100-mp}%"></i></div>
+      <div class="lg"><span><i class="dot" style="background:var(--stock)"></i>${t('mar_cost')}</span><span><i class="dot" style="background:var(--stock-soft);border:1px solid #F3E2C9"></i>${t('mar_profit')} (${mp}%)</span></div>
+    </div>
+    <div class="note">${t('home_note')}</div>`;
+}
+
+function prodPhoto(p){return p.photo?`<img src="${p.photo}" alt="">`:`<span>👕</span>`;}
+function sizesPresent(){const set=[];S.products.forEach(p=>{if(!set.includes(p.size))set.push(p.size);});return set;}
+
+function renderProd(){
+  if(!S.products.length){
+    app.innerHTML=`<div class="empty"><div class="e">🧺</div><h3>${t('empty_t')}</h3><p>${t('empty_p')}</p><button class="btn btn-primary" id="eb" style="max-width:280px;margin:0 auto">${t('empty_btn')}</button></div>`;
+    document.getElementById('eb').onclick=()=>openForm();return;
+  }
+  const present=sizesPresent();
+  if(filterSize!=='ALL'&&!present.includes(filterSize))filterSize='ALL';
+  const chips=[`<div class="chip ${filterSize==='ALL'?'on':''}" data-f="ALL">${t('all')}</div>`]
+    .concat(present.map(s=>`<div class="chip ${filterSize===s?'on':''}" data-f="${esc(s)}">${esc(s)}</div>`)).join('');
+  const shown=filterSize==='ALL'?present:[filterSize];
+  let groups='';
+  shown.forEach(sz=>{
+    const items=S.products.filter(p=>p.size===sz);if(!items.length)return;
+    const cards=items.map(p=>{
+      const outv=p.qty<=0;
+      return `<div class="card" data-act="${p.id}">
+        <div class="ph">${prodPhoto(p)}</div>
+        ${outv?`<div class="badge soldout">${t('out')}</div>`:''}
+        <button class="share-fab" data-share="${p.id}">📤</button>
+        <div class="body">${p.note?`<div class="nt">${esc(p.note)}</div>`:`<div class="nt"></div>`}<div class="pr">${fmt(p.price)}</div>
+        <div class="qty ${outv?'out':''}">${outv?t('out'):t('left')+' '+p.qty}</div></div>
+      </div>`;
+    }).join('');
+    groups+=`<div class="size-head"><h2><span class="sz-tag">${esc(sz)}</span> · ${items.length}</h2>
+      <button class="send-cat" data-cat="${esc(sz)}">${t('send_catalog')}</button></div>
+      <div class="grid">${cards}</div>`;
+  });
+  app.innerHTML=`<div class="chips">${chips}</div>
+    <button class="btn btn-primary" id="addBtn" style="margin-bottom:6px">➕ ${t('register')}</button>
+    ${groups}<div style="height:8px"></div>`;
+  app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{filterSize=c.dataset.f;render();});
+  document.getElementById('addBtn').onclick=()=>openForm();
+  app.querySelectorAll('[data-act]').forEach(c=>c.onclick=()=>openActions(c.dataset.act));
+  app.querySelectorAll('[data-share]').forEach(b=>b.onclick=e=>{e.stopPropagation();shareProduct(b.dataset.share);});
+  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>openCatalogPicker(b.dataset.cat));
+}
+
+function renderBook(){
+  const c=calc();
+  const led=[...S.ledger].sort((a,b)=>b.ts-a.ts);
+  const lines=led.length?led.map(e=>{
+    const d=new Date(e.ts),date=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    const isIn=e.type==='in';
+    return `<div class="li"><div class="li-ic ${e.type}">${isIn?'⬆️':'⬇️'}</div>
+      <div class="li-main"><div class="li-nm">${esc(e.memo||(isIn?t('m_in'):t('m_out')))}</div><div class="li-meta">${date}</div></div>
+      <div class="li-amt ${e.type}">${isIn?'+':'−'}${fmt(e.amount)}</div>
+      <button class="li-x" data-del="${e.id}">×</button></div>`;
+  }).join(''):`<div class="empty"><div class="e">📒</div><p>${t('ledger_empty')}</p></div>`;
+  app.innerHTML=`
+    <div class="balance-card"><div class="k">💰 ${t('balance')}</div><div class="v ${c.bal<0?'neg':'pos'}">${fmt(c.bal)}</div></div>
+    <div class="row2">
+      <div class="stat"><div class="k">⬆️ ${t('in_m')}</div><div class="v in">${fmt(c.min)}</div></div>
+      <div class="stat"><div class="k">⬇️ ${t('out_m')}</div><div class="v out">${fmt(c.mout)}</div></div>
+    </div>
+    <button class="btn btn-soft" id="addMoney" style="margin:6px 0 18px">✏️ ${t('add_money')}</button>
+    <div class="ledger-h"><h2>${t('ledger')}</h2></div>${lines}<div style="height:8px"></div>`;
+  document.getElementById('addMoney').onclick=openMoney;
+  app.querySelectorAll('[data-del]').forEach(b=>{const id=b.dataset.del;b.onclick=()=>askConfirm(t('del_line'),t('del_btn'),()=>{
+    const e=S.ledger.find(x=>x.id===id);
+    if(e&&e.type==='in'&&e.productId&&e.qty){const p=S.products.find(x=>x.id===e.productId);if(p)p.qty+=e.qty;}
+    S.ledger=S.ledger.filter(x=>x.id!==id);save();render();
+  });});
+}
+
+function renderSet(){
+  const sc=S.settings;
+  app.innerHTML=`
+    <div class="field"><label>${t('set_lang')}</label><div class="seg"><button data-lang="vi" class="${sc.lang==='vi'?'on-p':''}">Tiếng Việt</button><button data-lang="ko" class="${sc.lang==='ko'?'on-p':''}">한국어</button></div></div>
+    <div class="field"><label>${t('set_cur')}</label><div class="seg"><button data-cur="₩" class="${sc.currency==='₩'?'on-p':''}">₩ 원</button><button data-cur="₫" class="${sc.currency==='₫'?'on-p':''}">₫ VND</button></div></div>
+    <div class="field"><label>${t('set_shop')}</label><input type="text" id="shop" value="${esc(sc.shop||'')}" placeholder="${esc(shopName())}"></div>
+    <div class="field"><label>${t('set_dcost')}</label><input type="number" id="dcost" inputmode="numeric" value="${sc.defaultCost||''}" placeholder="0"><div class="hint">${t('set_dcost_h')}</div></div>
+    <div class="field" style="margin-top:24px"><label>${t('set_data')}</label>
+      <button class="btn btn-soft" id="bk">${t('set_backup')}</button>
+      <button class="btn btn-soft" id="rs">${t('set_restore')}</button>
+      <div class="hint" style="margin:8px 2px 0">${t('set_backup_h')}</div>
+    </div>
+    <button class="btn btn-danger" id="rst" style="margin-top:18px">${t('set_reset')}</button>
+    <div style="text-align:center;color:var(--ink-soft);font-size:12px;margin-top:18px">${t('made')} · v3</div>`;
+  app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.lang;save();render();});
+  app.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{S.settings.currency=b.dataset.cur;save();render();});
+  document.getElementById('shop').onchange=e=>{S.settings.shop=e.target.value.trim();save();applyStatic();};
+  document.getElementById('dcost').onchange=e=>{S.settings.defaultCost=Math.max(0,parseInt(e.target.value)||0);save();};
+  document.getElementById('bk').onclick=doBackup;
+  document.getElementById('rs').onclick=doRestore;
+  document.getElementById('rst').onclick=()=>askConfirm(t('confirm_reset'),t('reset_btn'),()=>{const set=S.settings;localStorage.removeItem(KEY);S=blank();S.settings=set;save();render();toast(t('reset_t'));});
+}
+
+/* ===== sheet ===== */
+let sheetEl=null;
+function openSheet(html){closeSheet();const ov=document.createElement('div');ov.className='overlay';ov.innerHTML=`<div class="sheet"><div class="grip"></div>${html}</div>`;ov.onclick=e=>{if(e.target===ov)closeSheet();};document.body.appendChild(ov);sheetEl=ov;return ov.querySelector('.sheet');}
+function closeSheet(){if(sheetEl){sheetEl.remove();sheetEl=null;}}
+function askConfirm(msg,btnLabel,cb){
+  const s=openSheet(`<h3>${esc(msg)}</h3>
+    <button class="btn btn-danger" id="ac_yes" style="margin-top:8px">${esc(btnLabel)}</button>
+    <button class="btn btn-soft" id="ac_no">${t('cancel')}</button>`);
+  s.querySelector('#ac_yes').onclick=()=>{closeSheet();cb();};
+  s.querySelector('#ac_no').onclick=closeSheet;
+}
+
+/* product form */
+function openForm(id){
+  const p=id?S.products.find(x=>x.id===id):null;
+  let photo=p?p.photo:null, size=p?p.size:'';
+  const initCost=p?p.cost:(S.settings.defaultCost||'');
+  const chips=SIZES.map(s=>`<div class="sp ${size===s?'on':''}" data-sp="${s}">${s}</div>`).join('');
+  const s=openSheet(`
+    <h3>${p?t('edit_item'):t('new_item')}</h3>
+    <div class="field"><label>${t('size')}</label><div class="size-pick">${chips}</div>
+      <input type="text" id="f_size" placeholder="${t('size_hint')}" value="${p?esc(p.size):''}"></div>
+    <div class="field"><label>${t('photo')}</label>
+      <div class="photo-pick"><div class="prev" id="prev">${photo?`<img src="${photo}">`:'👕'}</div>
+      <button class="btn btn-soft pbtn" id="pick">${t('take_photo')}</button></div></div>
+    <div class="two">
+      <div class="field"><label>${t('price')}</label><input type="number" id="f_price" inputmode="numeric" value="${p?p.price:''}"></div>
+      <div class="field"><label>${t('cost')}</label><input type="number" id="f_cost" inputmode="numeric" value="${initCost}"></div>
+    </div>
+    <div class="field"><label>${t('stock')}</label><input type="number" id="f_qty" inputmode="numeric" value="${p?p.qty:1}"></div>
+    <div class="field"><label>${t('note')}</label><input type="text" id="f_note" placeholder="${t('note_ph')}" value="${p?esc(p.note||''):''}"></div>
+    <button class="btn btn-primary" id="ok">${p?t('saveedit'):t('save')}</button>`);
+  s.querySelectorAll('[data-sp]').forEach(el=>el.onclick=()=>{size=el.dataset.sp;s.querySelector('#f_size').value=size;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===el));});
+  s.querySelector('#f_size').oninput=e=>{size=e.target.value;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x.dataset.sp===size));};
+  const prev=s.querySelector('#prev');
+  s.querySelector('#pick').onclick=()=>pickPhoto(d=>{photo=d;prev.innerHTML=`<img src="${photo}">`;});
+  s.querySelector('#ok').onclick=()=>{
+    size=(s.querySelector('#f_size').value.trim())||size;
+    const price=parseInt(s.querySelector('#f_price').value)||0;
+    const cost=Math.max(0,parseInt(s.querySelector('#f_cost').value)||0);
+    const qty=Math.max(0,parseInt(s.querySelector('#f_qty').value)||0);
+    const note=s.querySelector('#f_note').value.trim();
+    if(!size){toast(t('need_size'));return;}
+    if(price<=0){toast(t('need_price'));return;}
+    if(p){p.size=size;p.price=price;p.cost=cost;p.qty=qty;p.note=note;p.photo=photo;save();closeSheet();render();toast(t('saved_toast'));}
+    else{S.products.unshift({id:uid(),size,price,cost,qty,note,photo,createdAt:Date.now()});save();closeSheet();render();toast(t('added_toast'));}
+  };
+}
+
+/* actions */
+function openActions(id){
+  const p=S.products.find(x=>x.id===id);if(!p)return;
+  const s=openSheet(`<h3>${esc(p.note||(t('size')+' '+p.size))}</h3><div class="sub">${esc(p.size)} · ${fmt(p.price)} · ${t('left')} ${p.qty}</div>
+    <button class="btn btn-primary" id="a_sell">${t('act_sell')}</button>
+    <button class="btn btn-soft" id="a_share">${t('act_share')}</button>
+    <button class="btn btn-soft" id="a_stock">${t('act_addstock')}</button>
+    <button class="btn btn-soft" id="a_edit">${t('act_edit')}</button>
+    <button class="btn btn-danger" id="a_del">${t('act_del')}</button>`);
+  s.querySelector('#a_sell').onclick=()=>openSell(p);
+  s.querySelector('#a_share').onclick=()=>shareProduct(p.id);
+  s.querySelector('#a_stock').onclick=()=>openAddStock(p);
+  s.querySelector('#a_edit').onclick=()=>openForm(p.id);
+  s.querySelector('#a_del').onclick=()=>askConfirm(t('confirm_del'),t('del_btn'),()=>{S.products=S.products.filter(x=>x.id!==p.id);save();render();toast(t('deleted_toast'));});
+}
+function openAddStock(p){
+  let n=1;const s=openSheet(`<h3>${t('act_addstock')}</h3><div class="sub">${esc(p.note||p.size)}</div>
+    <div class="field"><label>${t('addstock_q')}</label><div class="stepper"><button id="mn">−</button><span class="num" id="qn">1</span><button id="pl">+</button></div></div>
+    <button class="btn btn-primary" id="ok">${t('saveedit')}</button>`);
+  const qn=s.querySelector('#qn');
+  s.querySelector('#mn').onclick=()=>{n=Math.max(1,n-1);qn.textContent=n;};
+  s.querySelector('#pl').onclick=()=>{n++;qn.textContent=n;};
+  s.querySelector('#ok').onclick=()=>{p.qty+=n;save();closeSheet();render();toast(t('stock_toast'));};
+}
+function openSell(p){
+  if(p.qty<=0){toast(t('sold_out'));return;}
+  let qty=1;
+  const s=openSheet(`<h3>${t('sell_title')}</h3><div class="sub">${esc(p.note||(t('size')+' '+p.size))} · ${t('left')} ${p.qty}</div>
+    <div class="field"><label>${t('qty')}</label><div class="stepper"><button id="mn">−</button><span class="num" id="qn">1</span><button id="pl">+</button></div></div>
+    <div class="field"><label>${t('price_lbl')}</label><input type="number" id="pr" inputmode="numeric" value="${p.price}"><div class="hint">${t('price_hint')}</div></div>
+    <button class="btn btn-in" id="sell">${t('btn_sell')}</button>
+    <button class="btn btn-gift" id="gift">${t('btn_gift')}</button>`);
+  const qn=s.querySelector('#qn');
+  s.querySelector('#mn').onclick=()=>{qty=Math.max(1,qty-1);qn.textContent=qty;};
+  s.querySelector('#pl').onclick=()=>{qty=Math.min(p.qty,qty+1);qn.textContent=qty;};
+  s.querySelector('#sell').onclick=()=>{const price=Math.max(0,parseInt(s.querySelector('#pr').value)||0);doSell(p,qty,price,false);};
+  s.querySelector('#gift').onclick=()=>doSell(p,qty,0,true);
+}
+function doSell(p,qty,price,gift){
+  qty=Math.min(qty,p.qty);if(qty<=0)return;p.qty-=qty;
+  S.ledger.push({id:uid(),type:'in',amount:gift?0:price*qty,memo:(p.note||(t('size')+' '+p.size))+(gift?' ('+t('btn_gift')+')':''),ts:Date.now(),productId:p.id,qty});
+  save();closeSheet();render();toast(gift?t('gift_toast'):t('sold_toast'));
+}
+
+/* money entry */
+function openMoney(){
+  let type='out';
+  const s=openSheet(`<h3>${t('add_money')}</h3>
+    <div class="field"><label>${t('mtype')}</label><div class="seg"><button id="b_out" class="on-out">${t('m_out')}</button><button id="b_in">${t('m_in')}</button></div></div>
+    <div class="field"><label>${t('amount')}</label><input type="number" id="amt" inputmode="numeric" placeholder="400000"></div>
+    <div class="field"><label>${t('memo')}</label><input type="text" id="memo" placeholder="${t('memo_buy')}"></div>
+    <button class="btn btn-primary" id="ok">${t('saveedit')}</button>`);
+  const bo=s.querySelector('#b_out'),bi=s.querySelector('#b_in'),mm=s.querySelector('#memo');
+  bo.onclick=()=>{type='out';bo.className='on-out';bi.className='';mm.placeholder=t('memo_buy');};
+  bi.onclick=()=>{type='in';bi.className='on-in';bo.className='';mm.placeholder=t('memo_in');};
+  s.querySelector('#ok').onclick=()=>{const amt=Math.max(0,parseInt(s.querySelector('#amt').value)||0);if(amt<=0)return;
+    S.ledger.push({id:uid(),type,amount:amt,memo:mm.value.trim(),ts:Date.now()});save();closeSheet();render();toast(t('saved2'));};
+}
+
+/* catalog picker (partial selection) */
+function openCatalogPicker(size){
+  const items=S.products.filter(p=>p.size===size);if(!items.length)return;
+  const sel=new Set(items.map(i=>i.id));
+  const rows=items.map(p=>`<div class="pick-row on" data-id="${p.id}">
+      <div class="pr-ph">${prodPhoto(p)}</div>
+      <div class="pr-main"><div class="pr-pr">${fmt(p.price)}</div><div class="pr-nt">${esc(p.note||'')}</div></div>
+      <div class="pick-check">✓</div></div>`).join('');
+  const s=openSheet(`<h3>${t('pick_t')}</h3><div class="sub">${t('pick_p')} · ${esc(size)}</div>
+    ${rows}<button class="btn btn-in" id="go" style="margin-top:8px">${t('send_n')} (<span id="cnt">${items.length}</span>)</button>`);
+  const cnt=s.querySelector('#cnt');
+  s.querySelectorAll('[data-id]').forEach(r=>r.onclick=()=>{
+    const id=r.dataset.id;if(sel.has(id)){sel.delete(id);r.classList.remove('on');}else{sel.add(id);r.classList.add('on');}
+    cnt.textContent=sel.size;
+  });
+  s.querySelector('#go').onclick=()=>{
+    if(sel.size===0){toast(t('none_sel'));return;}
+    const chosen=items.filter(p=>sel.has(p.id));
+    shareCatalog(size,chosen);
+  };
+}
+
+/* ===== photo capture ===== */
+function pickPhoto(cb){const fp=document.getElementById('filePick');fp.value='';
+  fp.onchange=()=>{const f=fp.files[0];if(!f)return;const img=new Image(),rd=new FileReader();
+    rd.onload=()=>{img.onload=()=>{const max=420,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.7));};img.src=rd.result;};
+    rd.readAsDataURL(f);};fp.click();}
+
+/* ===== image generation ===== */
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+function rr(ctx,x,y,w,h,r){if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);return;}ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function cover(ctx,img,x,y,w,h,r){ctx.save();rr(ctx,x,y,w,h,r);ctx.clip();const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);ctx.restore();}
+async function ensureFonts(){try{await document.fonts.load('800 40px "Baloo 2"');await document.fonts.load('600 28px "Be Vietnam Pro"');await document.fonts.ready;}catch(e){}}
+function clip(x,str,maxw){str=str||'';if(x.measureText(str).width<=maxw)return str;while(str.length&&x.measureText(str+'…').width>maxw)str=str.slice(0,-1);return str+'…';}
+
+async function drawSingle(p){
+  await ensureFonts();const img=await loadImg(p.photo);
+  const W=820,PH=560,IH=300,cv=document.createElement('canvas');cv.width=W;cv.height=PH+IH;
+  const x=cv.getContext('2d');
+  x.fillStyle='#FFF8F3';x.fillRect(0,0,W,cv.height);
+  x.fillStyle='#fff';rr(x,24,24,W-48,cv.height-48,34);x.fill();
+  if(img)cover(x,img,24,24,W-48,PH,34);else{x.fillStyle='#FDE7E3';rr(x,24,24,W-48,PH,34);x.fill();x.fillStyle='#F76C5E';x.font='120px "Baloo 2"';x.textAlign='center';x.fillText('👕',W/2,24+PH/2+40);}
+  x.fillStyle='#F76C5E';rr(x,52,PH-44,170,58,29);x.fill();x.fillStyle='#fff';x.font='700 30px "Baloo 2"';x.textAlign='center';x.textBaseline='middle';x.fillText('SIZE '+p.size,52+85,PH-44+29);
+  const cy=PH+70;x.textAlign='left';x.textBaseline='alphabetic';
+  x.fillStyle='#3D2B2E';x.font='600 34px "Be Vietnam Pro"';x.fillText(clip(x,p.note||shopName(),W-104),52,cy);
+  x.fillStyle='#F76C5E';x.font='800 76px "Baloo 2"';x.fillText(fmt(p.price),52,cy+88);
+  x.fillStyle='#8A7A7C';x.font='500 26px "Be Vietnam Pro"';x.textAlign='right';x.fillText('💛 '+shopName(),W-52,cy+88);
+  return new Promise(r=>cv.toBlob(r,'image/png',0.92));
+}
+async function drawCatalog(size,items){
+  await ensureFonts();const imgs=await Promise.all(items.map(p=>loadImg(p.photo)));
+  const W=820,head=190,row=230,foot=92,cv=document.createElement('canvas');
+  cv.width=W;cv.height=head+row*items.length+foot;const x=cv.getContext('2d');
+  x.fillStyle='#FFF8F3';x.fillRect(0,0,W,cv.height);
+  x.fillStyle='#fff';rr(x,20,20,W-40,cv.height-40,32);x.fill();
+  x.save();rr(x,20,20,W-40,head,0);x.clip();x.fillStyle='#F76C5E';rr(x,20,20,W-40,head+20,32);x.fill();x.restore();
+  x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';
+  x.font='600 30px "Be Vietnam Pro"';x.fillText(clip(x,shopName(),W-112),56,84);
+  x.font='800 70px "Baloo 2"';x.fillText('SIZE '+size,56,160);
+  items.forEach((p,i)=>{
+    const y=head+i*row;
+    if(i>0){x.strokeStyle='#F0E4DC';x.lineWidth=1.5;x.beginPath();x.moveTo(56,y);x.lineTo(W-56,y);x.stroke();}
+    const ps=180,px=56,py=y+(row-ps)/2;
+    if(imgs[i])cover(x,imgs[i],px,py,ps,ps,22);else{x.fillStyle='#FDE7E3';rr(x,px,py,ps,ps,22);x.fill();x.fillStyle='#F76C5E';x.font='70px "Baloo 2"';x.textAlign='center';x.textBaseline='middle';x.fillText('👕',px+ps/2,py+ps/2);}
+    x.textAlign='left';x.textBaseline='alphabetic';
+    const tx=px+ps+30,tw=W-tx-56;
+    x.fillStyle='#3D2B2E';x.font='600 34px "Be Vietnam Pro"';x.fillText(clip(x,p.note||(size),tw),tx,y+row/2-6);
+    x.fillStyle='#F76C5E';x.font='800 50px "Baloo 2"';x.fillText(fmt(p.price),tx,y+row/2+52);
+  });
+  x.fillStyle='#8A7A7C';x.textAlign='center';x.font='500 27px "Be Vietnam Pro"';x.fillText('💛 '+shopName()+' · '+t('contact'),W/2,cv.height-44);
+  return new Promise(r=>cv.toBlob(r,'image/png',0.92));
+}
+
+async function shareBlob(blob,name,text){
+  try{const file=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast(t('backup_t'));
+}
+function sharePreview(blobP,name,text,subtitle){
+  const s=openSheet(`<h3>${t('share_t')}</h3><div class="sub">${esc(subtitle||t('share_p'))}</div>
+    <div id="prevWrap"><div class="spin"></div><div style="text-align:center;color:var(--ink-soft);font-size:13px;margin-bottom:10px">${t('making')}</div></div>
+    <button class="btn btn-in" id="go" disabled style="opacity:.5">${t('share_btn')}</button>
+    <button class="btn btn-soft" id="dl" disabled style="opacity:.5">${t('save_img')}</button>
+    <button class="btn btn-soft" id="cls">${t('done')}</button>`);
+  s.querySelector('#cls').onclick=closeSheet;
+  Promise.resolve(blobP).then(blob=>{
+    if(!sheetEl)return;
+    if(!blob){s.querySelector('#prevWrap').innerHTML='⚠️';return;}
+    const url=URL.createObjectURL(blob);
+    s.querySelector('#prevWrap').innerHTML=`<img class="share-prev" src="${url}">`;
+    const go=s.querySelector('#go'),dl=s.querySelector('#dl');
+    [go,dl].forEach(b=>{b.disabled=false;b.style.opacity='1';});
+    go.onclick=()=>shareBlob(blob,name,text);
+    dl.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=name;a.click();toast(t('backup_t'));};
+  });
+}
+function shareProduct(id){const p=S.products.find(x=>x.id===id);if(!p)return;
+  sharePreview(drawSingle(p),'sanpham.png',shopName()+' · '+(p.note||'')+' · '+fmt(p.price));}
+function shareCatalog(size,items){items=items||S.products.filter(p=>p.size===size);if(!items.length)return;
+  sharePreview(drawCatalog(size,items),'catalog.png',shopName()+' · '+t('catalog_of')+' '+size,t('catalog_of')+' '+size+' · '+items.length);}
+
+/* ===== backup ===== */
+function doBackup(){
+  try{const blob=new Blob([JSON.stringify(S)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='tiem-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast(t('backup_t'));}
+  catch(e){toast('⚠️');}
+}
+function doRestore(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.settings&&Array.isArray(d.products)){S=normalize(d);save();render();toast(t('restored_t'));}else throw 0;}catch(e){alert(t('bad_file'));}};
+    r.readAsText(f);};inp.click();
+}
+
+/* ===== nav ===== */
+let toastTimer;function toast(m){document.querySelectorAll('.toast').forEach(e=>e.remove());const el=document.createElement('div');el.className='toast';el.textContent=m;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),1700);}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeSheet();tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render();window.scrollTo(0,0);});
+document.getElementById('langBtn').onclick=()=>{S.settings.lang=S.settings.lang==='vi'?'ko':'vi';save();render();};
+render();
+</script>
+</body>
+</html>
