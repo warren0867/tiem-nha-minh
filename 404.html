@@ -4,8 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tiệm Nhà Mình">
 <meta name="theme-color" content="#FFF8F3">
 <title>Tiệm Nhà Mình</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjc2QzVFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTA1MTNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjU2IDQxMiBDMjU2IDQxMiAxMDQgMzE4IDEwNCAyMTQgQzEwNCAxNTggMTQ2IDEyMCAxOTggMTIwIEMyMzAgMTIwIDI1NiAxNDIgMjU2IDE0MiBDMjU2IDE0MiAyODIgMTIwIDMxNCAxMjAgQzM2NiAxMjAgNDA4IDE1OCA0MDggMjE0IEM0MDggMzE4IDI1NiA0MTIgMjU2IDQxMiBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjc2QzVFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTA1MTNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjU2IDQxMiBDMjU2IDQxMiAxMDQgMzE4IDEwNCAyMTQgQzEwNCAxNTggMTQ2IDEyMCAxOTggMTIwIEMyMzAgMTIwIDI1NiAxNDIgMjU2IDE0MiBDMjU2IDE0MiAyODIgMTIwIDMxNCAxMjAgQzM2NiAxMjAgNDA4IDE1OCA0MDggMjE0IEM0MDggMzE4IDI1NiA0MTIgMjU2IDQxMiBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVGnhu4dtIE5ow6AgTcOsbmgiLCJzaG9ydF9uYW1lIjoiVGnhu4dtIiwic3RhcnRfdXJsIjoiLi8iLCJzY29wZSI6Ii4vIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiYmFja2dyb3VuZF9jb2xvciI6IiNGRkY4RjMiLCJ0aGVtZV9jb2xvciI6IiNGRkY4RjMiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0kxTVRJaUlHaGxhV2RvZEQwaU5URXlJaUIyYVdWM1FtOTRQU0l3SURBZ05URXlJRFV4TWlJK1BHUmxabk0rUEd4cGJtVmhja2R5WVdScFpXNTBJR2xrUFNKbklpQjRNVDBpTUNJZ2VURTlJakFpSUhneVBTSXhJaUI1TWowaU1TSStQSE4wYjNBZ2IyWm1jMlYwUFNJd0lpQnpkRzl3TFdOdmJHOXlQU0lqUmpjMlF6VkZJaTgrUEhOMGIzQWdiMlptYzJWMFBTSXhJaUJ6ZEc5d0xXTnZiRzl5UFNJalJUQTFNVE5HSWk4K1BDOXNhVzVsWVhKSGNtRmthV1Z1ZEQ0OEwyUmxabk0rUEhKbFkzUWdkMmxrZEdnOUlqVXhNaUlnYUdWcFoyaDBQU0kxTVRJaUlISjRQU0l4TVRJaUlHWnBiR3c5SW5WeWJDZ2paeWtpTHo0OGNHRjBhQ0JrUFNKTk1qVTJJRFF4TWlCRE1qVTJJRFF4TWlBeE1EUWdNekU0SURFd05DQXlNVFFnUXpFd05DQXhOVGdnTVRRMklERXlNQ0F4T1RnZ01USXdJRU15TXpBZ01USXdJREkxTmlBeE5ESWdNalUySURFME1pQkRNalUySURFME1pQXlPRElnTVRJd0lETXhOQ0F4TWpBZ1F6TTJOaUF4TWpBZ05EQTRJREUxT0NBME1EZ2dNakUwSUVNME1EZ2dNekU0SURJMU5pQTBNVElnTWpVMklEUXhNaUJhSWlCbWFXeHNQU0lqWm1abUlpOCtQQzl6ZG1jK0NnPT0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19Cg==">
+<link rel="apple-touch-startup-image" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjc2QzVFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTA1MTNGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjU2IDQxMiBDMjU2IDQxMiAxMDQgMzE4IDEwNCAyMTQgQzEwNCAxNTggMTQ2IDEyMCAxOTggMTIwIEMyMzAgMTIwIDI1NiAxNDIgMjU2IDE0MiBDMjU2IDE0MiAyODIgMTIwIDMxNCAxMjAgQzM2NiAxMjAgNDA4IDE1OCA0MDggMjE0IEM0MDggMzE4IDI1NiA0MTIgMjU2IDQxMiBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
+<style>@media all and (display-mode:standalone){.wrap{min-height:100dvh;}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,6 +158,12 @@
   .share-prev{width:100%;border-radius:18px;border:1px solid var(--line);margin-bottom:18px;background:var(--surface);}
   .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto;}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .brow{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .bthumb{width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--primary-soft);flex:0 0 auto;}
+  .bthumb img{width:100%;height:100%;object-fit:cover;}
+  .bprice{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;font-family:'Be Vietnam Pro';font-weight:600;background:var(--surface);color:var(--ink);min-width:0;}
+  .bprice:focus{outline:none;border-color:var(--primary);}
+  .bulk-apply{display:flex;gap:8px;}
 
   nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,248,243,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);}
   nav button{flex:1;border:none;background:none;padding:11px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-soft);font-family:'Be Vietnam Pro';font-weight:600;font-size:11px;cursor:pointer;}
@@ -174,7 +188,8 @@
     <button data-tab="set"><span class="ni">⚙️</span><span data-t="nav_set">Cài đặt</span></button>
   </nav>
 </div>
-<input type="file" id="filePick" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="filePick" accept="image/*" style="display:none">
+<input type="file" id="bulkPick" accept="image/*" multiple style="display:none">
 
 <script>
 /* ===== i18n ===== */
@@ -191,7 +206,7 @@ const I18N={
   /* products */
   all:"Tất cả",register:"Đăng mẫu mới",send_catalog:"📤 Gửi size này",
   empty_t:"Chưa có mẫu nào",empty_p:"Đăng mẫu đầu tiên. Chọn size, chụp ảnh, nhập giá là xong.",empty_btn:"➕ Đăng mẫu đầu tiên",
-  left:"Còn",out:"Hết",
+  left:"Còn",out:"Hết",hide_out:"🙈 Ẩn hàng hết",show_out:"👁️ Hiện hàng hết",all_sold_hidden:"Tất cả đang hết hàng (đã ẩn).",
   new_item:"Đăng mẫu mới",edit_item:"Sửa mẫu",size:"Size",size_hint:"Chọn nhanh hoặc tự nhập",
   photo:"Ảnh",take_photo:"📷 Chụp / chọn ảnh",
   price:"Giá bán",cost:"Giá vốn (nhập)",stock:"Số lượng",
@@ -221,7 +236,7 @@ const I18N={
   set_data:"Dữ liệu",set_backup:"💾 Lưu dự phòng (tải file)",set_restore:"📂 Khôi phục từ file",
   set_backup_h:"Nên lưu dự phòng thường xuyên. Xoá lịch sử trình duyệt sẽ mất dữ liệu.",
   set_reset:"🗑️ Xoá hết dữ liệu",confirm_reset:"Xoá TẤT CẢ? Không lấy lại được. Nên lưu dự phòng trước.",
-  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết"},
+  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Nhiều ảnh",bulk_title:"Đăng nhiều ảnh cùng lúc",bulk_sub:"Chọn size & giá chung, chỉ sửa cái khác",bulk_price_all:"Giá chung",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
  ko:{nav_home:"홈",nav_prod:"상품",nav_book:"통장",nav_set:"설정",
   profit_est:"지금까지 번 돈 (대략)",profit_f:"통장 잔액 + 재고 매입가",
   cash_bal:"통장 잔액 (현금)",stock_cost:"재고 매입가",
@@ -232,7 +247,7 @@ const I18N={
   home_empty:"상품 탭에서 첫 상품을 등록하면 시작돼요 💛",
   all:"전체",register:"새 상품 등록",send_catalog:"📤 이 사이즈 보내기",
   empty_t:"아직 상품이 없어요",empty_p:"첫 상품을 등록하세요. 사이즈 고르고 사진 찍고 가격만 넣으면 끝.",empty_btn:"➕ 첫 상품 등록",
-  left:"남음",out:"품절",
+  left:"남음",out:"품절",hide_out:"🙈 품절 숨기기",show_out:"👁️ 품절 보기",all_sold_hidden:"모두 품절이에요 (숨김 상태).",
   new_item:"새 상품 등록",edit_item:"상품 수정",size:"사이즈",size_hint:"빠른 선택 또는 직접 입력",
   photo:"사진",take_photo:"📷 사진 찍기 / 선택",
   price:"판매가",cost:"매입가 (사입)",stock:"재고 수량",
@@ -258,14 +273,14 @@ const I18N={
   set_data:"데이터",set_backup:"💾 백업 저장 (파일 다운로드)",set_restore:"📂 파일에서 복원",
   set_backup_h:"자주 백업하세요. 브라우저 기록을 지우면 데이터가 사라집니다.",
   set_reset:"🗑️ 전체 삭제",confirm_reset:"모두 삭제할까요? 복구 불가. 먼저 백업하세요.",
-  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제"}
+  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"여러 장",bulk_title:"여러 장 한번에 등록",bulk_sub:"사이즈·가격을 한 번에 정하고 다른 것만 고치기",bulk_price_all:"일괄 가격",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
 };
 const SIZES=['Newborn','70','80','90','100','110','120','130'];
 
 /* ===== state ===== */
 const KEY='bbtracker_v3';
 let S=load();
-function blank(){return {products:[],ledger:[],settings:{lang:'vi',currency:'₩',shop:'',defaultCost:0}};}
+function blank(){return {products:[],ledger:[],settings:{lang:'vi',currency:'₩',shop:'',defaultCost:0,hideOut:false}};}
 function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return normalize(d);}catch(e){}
   const m=migrate();if(m)return normalize(m);
@@ -274,7 +289,7 @@ function load(){
 function normalize(d){
   d.products=Array.isArray(d.products)?d.products:[];
   d.ledger=Array.isArray(d.ledger)?d.ledger:[];
-  d.settings=Object.assign({lang:'vi',currency:'₩',shop:'',defaultCost:0},d.settings||{});
+  d.settings=Object.assign({lang:'vi',currency:'₩',shop:'',defaultCost:0,hideOut:false},d.settings||{});
   d.products.forEach(p=>{
     if(typeof p.qty!=='number')p.qty=0;
     if(typeof p.cost!=='number')p.cost=0;
@@ -358,17 +373,20 @@ function sizesPresent(){const set=[];S.products.forEach(p=>{if(!set.includes(p.s
 
 function renderProd(){
   if(!S.products.length){
-    app.innerHTML=`<div class="empty"><div class="e">🧺</div><h3>${t('empty_t')}</h3><p>${t('empty_p')}</p><button class="btn btn-primary" id="eb" style="max-width:280px;margin:0 auto">${t('empty_btn')}</button></div>`;
-    document.getElementById('eb').onclick=()=>openForm();return;
+    app.innerHTML=`<div class="empty"><div class="e">🧺</div><h3>${t('empty_t')}</h3><p>${t('empty_p')}</p><button class="btn btn-primary" id="eb" style="max-width:280px;margin:0 auto 10px">${t('empty_btn')}</button><button class="btn btn-soft" id="eb2" style="max-width:280px;margin:0 auto">🖼️ ${t('bulk_add')}</button></div>`;
+    document.getElementById('eb').onclick=()=>openForm();
+    document.getElementById('eb2').onclick=()=>openBulkAdd();return;
   }
-  const present=sizesPresent();
+  const hideOut=!!S.settings.hideOut;
+  const pool=hideOut?S.products.filter(p=>p.qty>0):S.products;
+  const present=[];pool.forEach(p=>{if(!present.includes(p.size))present.push(p.size);});
   if(filterSize!=='ALL'&&!present.includes(filterSize))filterSize='ALL';
   const chips=[`<div class="chip ${filterSize==='ALL'?'on':''}" data-f="ALL">${t('all')}</div>`]
     .concat(present.map(s=>`<div class="chip ${filterSize===s?'on':''}" data-f="${esc(s)}">${esc(s)}</div>`)).join('');
   const shown=filterSize==='ALL'?present:[filterSize];
   let groups='';
   shown.forEach(sz=>{
-    const items=S.products.filter(p=>p.size===sz);if(!items.length)return;
+    const items=pool.filter(p=>p.size===sz).sort((a,b)=>(a.qty<=0)-(b.qty<=0));if(!items.length)return;
     const cards=items.map(p=>{
       const outv=p.qty<=0;
       return `<div class="card" data-act="${p.id}">
@@ -383,11 +401,16 @@ function renderProd(){
       <button class="send-cat" data-cat="${esc(sz)}">${t('send_catalog')}</button></div>
       <div class="grid">${cards}</div>`;
   });
+  const hasOut=S.products.some(p=>p.qty<=0);
+  const toggle=hasOut?`<div style="text-align:right;margin:0 2px 8px"><button class="send-cat" id="hideOutBtn" style="background:var(--surface);color:var(--ink-soft);border:1px solid var(--line)">${hideOut?t('show_out'):t('hide_out')}</button></div>`:'';
+  const body=groups||`<div class="empty"><div class="e">🙈</div><p>${t('all_sold_hidden')}</p></div>`;
   app.innerHTML=`<div class="chips">${chips}</div>
-    <button class="btn btn-primary" id="addBtn" style="margin-bottom:6px">➕ ${t('register')}</button>
-    ${groups}<div style="height:8px"></div>`;
+    <div style="display:flex;gap:10px;margin-bottom:6px"><button class="btn btn-primary" id="addBtn" style="flex:1">➕ ${t('register')}</button><button class="btn btn-soft" id="bulkBtn" style="flex:1">🖼️ ${t('bulk_add')}</button></div>
+    ${toggle}${body}<div style="height:8px"></div>`;
   app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{filterSize=c.dataset.f;render();});
   document.getElementById('addBtn').onclick=()=>openForm();
+  document.getElementById('bulkBtn').onclick=()=>openBulkAdd();
+  const hob=document.getElementById('hideOutBtn');if(hob)hob.onclick=()=>{S.settings.hideOut=!S.settings.hideOut;save();render();};
   app.querySelectorAll('[data-act]').forEach(c=>c.onclick=()=>openActions(c.dataset.act));
   app.querySelectorAll('[data-share]').forEach(b=>b.onclick=e=>{e.stopPropagation();shareProduct(b.dataset.share);});
   app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>openCatalogPicker(b.dataset.cat));
@@ -553,14 +576,15 @@ function openMoney(){
 
 /* catalog picker (partial selection) */
 function openCatalogPicker(size){
-  const items=S.products.filter(p=>p.size===size);if(!items.length)return;
-  const sel=new Set(items.map(i=>i.id));
-  const rows=items.map(p=>`<div class="pick-row on" data-id="${p.id}">
+  const items=S.products.filter(p=>p.size===size).sort((a,b)=>(a.qty<=0)-(b.qty<=0));if(!items.length)return;
+  const sel=new Set(items.filter(i=>i.qty>0).map(i=>i.id));
+  const rows=items.map(p=>{const out=p.qty<=0;const nt=out?t('out'):(p.note||'');
+    return `<div class="pick-row ${sel.has(p.id)?'on':''}" data-id="${p.id}">
       <div class="pr-ph">${prodPhoto(p)}</div>
-      <div class="pr-main"><div class="pr-pr">${fmt(p.price)}</div><div class="pr-nt">${esc(p.note||'')}</div></div>
-      <div class="pick-check">✓</div></div>`).join('');
+      <div class="pr-main"><div class="pr-pr">${fmt(p.price)}</div><div class="pr-nt">${esc(nt)}</div></div>
+      <div class="pick-check">✓</div></div>`;}).join('');
   const s=openSheet(`<h3>${t('pick_t')}</h3><div class="sub">${t('pick_p')} · ${esc(size)}</div>
-    ${rows}<button class="btn btn-in" id="go" style="margin-top:8px">${t('send_n')} (<span id="cnt">${items.length}</span>)</button>`);
+    ${rows}<button class="btn btn-in" id="go" style="margin-top:8px">${t('send_n')} (<span id="cnt">${sel.size}</span>)</button>`);
   const cnt=s.querySelector('#cnt');
   s.querySelectorAll('[data-id]').forEach(r=>r.onclick=()=>{
     const id=r.dataset.id;if(sel.has(id)){sel.delete(id);r.classList.remove('on');}else{sel.add(id);r.classList.add('on');}
@@ -574,12 +598,46 @@ function openCatalogPicker(size){
 }
 
 /* ===== photo capture ===== */
+function compressFile(file){return new Promise(res=>{const img=new Image(),rd=new FileReader();
+  rd.onload=()=>{img.onload=()=>{const max=560,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',0.7));};
+    img.onerror=()=>res(null);img.src=rd.result;};rd.onerror=()=>res(null);rd.readAsDataURL(file);});}
 function pickPhoto(cb){const fp=document.getElementById('filePick');fp.value='';
-  fp.onchange=()=>{const f=fp.files[0];if(!f)return;const img=new Image(),rd=new FileReader();
-    rd.onload=()=>{img.onload=()=>{const max=420,sc=Math.min(1,max/Math.max(img.width,img.height));
-      const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.7));};img.src=rd.result;};
-    rd.readAsDataURL(f);};fp.click();}
+  fp.onchange=async()=>{const f=fp.files[0];if(!f)return;const d=await compressFile(f);if(d)cb(d);};fp.click();}
+function openBulkAdd(){const bp=document.getElementById('bulkPick');bp.value='';
+  bp.onchange=async()=>{const files=[...bp.files];if(!files.length)return;
+    openSheet(`<h3>${t('bulk_title')}</h3><div class="spin"></div><div style="text-align:center;color:var(--ink-soft);font-size:13px">${t('processing')}</div>`);
+    const photos=(await Promise.all(files.map(compressFile))).filter(Boolean);
+    if(!photos.length){closeSheet();return;}
+    buildBulkSheet(photos);};
+  bp.click();}
+function buildBulkSheet(photos){
+  let size='';
+  const chips=SIZES.map(s=>`<div class="sp" data-sp="${s}">${s}</div>`).join('');
+  const rows=photos.map((ph,i)=>`<div class="brow"><div class="bthumb"><img src="${ph}"></div>
+    <input class="bprice" data-i="${i}" type="number" inputmode="numeric" placeholder="${t('price_ph')}"></div>`).join('');
+  const s=openSheet(`<h3>${t('bulk_title')}</h3><div class="sub">${t('bulk_sub')}</div>
+    <div class="field"><label>${t('size')}</label><div class="size-pick">${chips}</div>
+      <input type="text" id="b_size" placeholder="${t('size_hint')}"></div>
+    <div class="field"><label>${t('bulk_price_all')}</label><div class="bulk-apply">
+      <input type="number" id="b_all" inputmode="numeric" placeholder="${t('price_ph')}" style="flex:1">
+      <button class="btn btn-soft" id="b_apply" style="width:auto;padding:13px 18px;margin:0">${t('apply')}</button></div></div>
+    <div>${rows}</div>
+    <button class="btn btn-primary" id="b_save" style="margin-top:8px">${t('save_all')} (${photos.length})</button>`);
+  s.querySelectorAll('[data-sp]').forEach(el=>el.onclick=()=>{size=el.dataset.sp;s.querySelector('#b_size').value=size;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===el));});
+  s.querySelector('#b_size').oninput=e=>{size=e.target.value;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x.dataset.sp===size));};
+  s.querySelector('#b_apply').onclick=()=>{const v=s.querySelector('#b_all').value;s.querySelectorAll('.bprice').forEach(inp=>inp.value=v);};
+  s.querySelector('#b_save').onclick=()=>{
+    size=(s.querySelector('#b_size').value.trim())||size;
+    if(!size){toast(t('need_size'));return;}
+    const cost=S.settings.defaultCost||0,news=[];
+    s.querySelectorAll('.bprice').forEach(inp=>{const price=parseInt(inp.value)||0;if(price>0)news.push({id:uid(),size,price,cost,qty:1,note:'',photo:photos[+inp.dataset.i],createdAt:Date.now()});});
+    if(!news.length){toast(t('need_price'));return;}
+    S.products=news.concat(S.products);save();closeSheet();render();
+    toast(S.settings.lang==='ko'?news.length+'개 등록됨 ✓':'Đã đăng '+news.length+' mẫu ✓');
+  };
+}
 
 /* ===== image generation ===== */
 function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
