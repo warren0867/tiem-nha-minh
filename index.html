@@ -237,7 +237,7 @@ const I18N={
   set_data:"Dữ liệu",set_backup:"💾 Lưu dự phòng (tải file)",set_restore:"📂 Khôi phục từ file",
   set_backup_h:"Nên lưu dự phòng thường xuyên. Xoá lịch sử trình duyệt sẽ mất dữ liệu.",
   set_reset:"🗑️ Xoá hết dữ liệu",confirm_reset:"Xoá TẤT CẢ? Không lấy lại được. Nên lưu dự phòng trước.",
-  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Nhiều mẫu",bulk_title:"Mỗi ảnh = 1 mẫu",bulk_sub:"Chọn nhiều ảnh, mỗi ảnh thành 1 mẫu. Size & giá chung, chỉ sửa cái khác.",bulk_price_all:"Giá chung",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
+  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Đăng hàng loạt",bulk_title:"Đăng hàng loạt",bulk_sub:"Mỗi ảnh = 1 mẫu. Size, giá vốn, tồn kho dùng chung; giá bán nhập riêng.",bulk_price_all:"Giá bán (chung)",bulk_price_h:"Điền vào tất cả ảnh. Giá khác thì sửa ở dưới.",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
  ko:{nav_home:"홈",nav_prod:"상품",nav_book:"통장",nav_set:"설정",
   profit_est:"지금까지 번 돈 (대략)",profit_f:"통장 잔액 + 재고 매입가",
   cash_bal:"통장 잔액 (현금)",stock_cost:"재고 매입가",
@@ -275,7 +275,7 @@ const I18N={
   set_data:"데이터",set_backup:"💾 백업 저장 (파일 다운로드)",set_restore:"📂 파일에서 복원",
   set_backup_h:"자주 백업하세요. 브라우저 기록을 지우면 데이터가 사라집니다.",
   set_reset:"🗑️ 전체 삭제",confirm_reset:"모두 삭제할까요? 복구 불가. 먼저 백업하세요.",
-  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"여러 개 등록",bulk_title:"사진 1장 = 상품 1개",bulk_sub:"사진 여러 장 고르면 각각 상품으로 등록돼요. 사이즈·가격은 한 번에 정하고 다른 것만 수정.",bulk_price_all:"일괄 가격",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
+  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"일괄등록",bulk_title:"일괄등록",bulk_sub:"사진 1장 = 상품 1개. 사이즈·매입가·재고는 공통이고, 판매가만 따로 넣어요.",bulk_price_all:"판매가 (일괄)",bulk_price_h:"각 사진에 채워져요. 다른 가격은 아래에서 수정.",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
 };
 const SIZES=['Newborn','70','80','90','100','110','120','130'];
 
@@ -651,9 +651,14 @@ function buildBulkSheet(photos){
   const s=openSheet(`<h3>${t('bulk_title')}</h3><div class="sub">${t('bulk_sub')}</div>
     <div class="field"><label>${t('size')}</label><div class="size-pick">${chips}</div>
       <input type="text" id="b_size" placeholder="${t('size_hint')}"></div>
+    <div class="two">
+      <div class="field"><label>${t('cost')}</label><input type="number" id="b_cost" inputmode="numeric" value="${S.settings.defaultCost||''}" placeholder="0"></div>
+      <div class="field"><label>${t('stock')}</label><input type="number" id="b_qty" inputmode="numeric" value="1"></div>
+    </div>
     <div class="field"><label>${t('bulk_price_all')}</label><div class="bulk-apply">
       <input type="number" id="b_all" inputmode="numeric" placeholder="${t('price_ph')}" style="flex:1">
-      <button class="btn btn-soft" id="b_apply" style="width:auto;padding:13px 18px;margin:0">${t('apply')}</button></div></div>
+      <button class="btn btn-soft" id="b_apply" style="width:auto;padding:13px 18px;margin:0">${t('apply')}</button></div>
+      <div class="hint">${t('bulk_price_h')}</div></div>
     <div>${rows}</div>
     <button class="btn btn-primary" id="b_save" style="margin-top:8px">${t('save_all')} (${photos.length})</button>`);
   s.querySelectorAll('[data-sp]').forEach(el=>el.onclick=()=>{size=el.dataset.sp;s.querySelector('#b_size').value=size;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===el));});
@@ -662,8 +667,10 @@ function buildBulkSheet(photos){
   s.querySelector('#b_save').onclick=()=>{
     size=(s.querySelector('#b_size').value.trim())||size;
     if(!size){toast(t('need_size'));return;}
-    const cost=S.settings.defaultCost||0,news=[];
-    s.querySelectorAll('.bprice').forEach(inp=>{const price=parseInt(inp.value)||0;if(price>0)news.push({id:uid(),size,price,cost,qty:1,note:'',photo:photos[+inp.dataset.i],createdAt:Date.now()});});
+    const cost=Math.max(0,parseInt(s.querySelector('#b_cost').value)||0);
+    const qty=Math.max(0,parseInt(s.querySelector('#b_qty').value)||0);
+    const news=[];
+    s.querySelectorAll('.bprice').forEach(inp=>{const price=parseInt(inp.value)||0;if(price>0)news.push({id:uid(),size,price,cost,qty,note:'',photo:photos[+inp.dataset.i],createdAt:Date.now()});});
     if(!news.length){toast(t('need_price'));return;}
     S.products=news.concat(S.products);save();closeSheet();render();
     toast(S.settings.lang==='ko'?news.length+'개 등록됨 ✓':'Đã đăng '+news.length+' mẫu ✓');
