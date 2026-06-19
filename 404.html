@@ -230,6 +230,7 @@ const I18N={
   btn_sell:"Bán",btn_gift:"Tặng (cho không)",sold_toast:"Đã bán ✓",gift_toast:"Đã tặng ✓",sold_out:"Hết hàng rồi",
   /* catalog picker */
   pick_t:"Chọn mẫu để gửi",pick_p:"Bấm để bỏ mẫu không cần",send_n:"Gửi",none_sel:"Chọn ít nhất 1 mẫu",
+  send_pick:"📤 Chọn mẫu để gửi",pick_p2:"Bấm chọn mẫu muốn gửi cho khách",select_all:"Chọn tất cả",clear_all:"Bỏ chọn",catalog_title:"Hàng đang có",
   /* share */
   share_t:"Gửi cho khách",share_p:"Gửi ảnh này vào TikTok / Facebook / 당근",share_btn:"📤 Gửi ngay",save_img:"💾 Lưu ảnh",done:"Xong",
   catalog_of:"Catalog size",making:"Đang tạo ảnh…",contact:"Nhắn để đặt nhé!",
@@ -270,6 +271,7 @@ const I18N={
   sell_title:"이 상품 판매",qty:"수량",price_lbl:"판매가 (1개)",price_hint:"할인하면 낮춰서 입력",
   btn_sell:"판매",btn_gift:"증정(무료)",sold_toast:"판매됨 ✓",gift_toast:"증정됨 ✓",sold_out:"재고가 없어요",
   pick_t:"보낼 상품 고르기",pick_p:"뺄 상품을 눌러서 해제하세요",send_n:"보내기",none_sel:"하나 이상 선택하세요",
+  send_pick:"📤 골라서 보내기",pick_p2:"고객에게 보낼 상품을 눌러서 선택하세요",select_all:"전체 선택",clear_all:"전체 해제",catalog_title:"판매 상품",
   share_t:"손님에게 보내기",share_p:"TikTok / Facebook / 당근 채팅에 이 이미지를 보내세요",share_btn:"📤 지금 보내기",save_img:"💾 이미지 저장",done:"완료",
   catalog_of:"사이즈 카탈로그",making:"이미지 만드는 중…",contact:"주문은 메시지 주세요!",
   balance:"현재 잔액",in_m:"이번 달 입금",out_m:"이번 달 출금",
@@ -418,10 +420,12 @@ function renderProd(){
   const body=groups||`<div class="empty"><div class="e">🙈</div><p>${t('all_sold_hidden')}</p></div>`;
   app.innerHTML=`<div class="chips">${chips}</div>
     <div style="display:flex;gap:10px;margin-bottom:6px"><button class="btn btn-primary" id="addBtn" style="flex:1">➕ ${t('register')}</button><button class="btn btn-soft" id="bulkBtn" style="flex:1">🖼️ ${t('bulk_add')}</button></div>
+    <button class="btn btn-gift" id="sendPickBtn" style="margin-bottom:6px">${t('send_pick')}</button>
     ${toggle}${body}<div style="height:8px"></div>`;
   app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{filterSize=c.dataset.f;render();});
   document.getElementById('addBtn').onclick=()=>openForm();
   document.getElementById('bulkBtn').onclick=()=>openBulkAdd();
+  document.getElementById('sendPickBtn').onclick=()=>openMultiPicker();
   const hob=document.getElementById('hideOutBtn');if(hob)hob.onclick=()=>{S.settings.hideOut=!S.settings.hideOut;save();render();};
   app.querySelectorAll('[data-act]').forEach(c=>c.onclick=()=>openActions(c.dataset.act));
   app.querySelectorAll('[data-share]').forEach(b=>b.onclick=e=>{e.stopPropagation();shareProduct(b.dataset.share);});
@@ -594,6 +598,32 @@ function openMoney(){
     S.ledger.push({id:uid(),type,amount:amt,memo:mm.value.trim(),ts:Date.now()});save();closeSheet();render();toast(t('saved2'));};
 }
 
+/* multi picker — 전체 상품에서 골라서 한 장으로 보내기 */
+function openMultiPicker(){
+  const items=S.products.slice().sort((a,b)=>(a.qty<=0)-(b.qty<=0)||a.size.localeCompare(b.size,undefined,{numeric:true}));
+  if(!items.length){toast(t('none_sel'));return;}
+  const sel=new Set();
+  const rows=items.map(p=>{const out=p.qty<=0;const meta='Size '+esc(p.size)+(out?' · '+t('out'):(p.note?' · '+esc(p.note):''));
+    return `<div class="pick-row" data-id="${p.id}">
+      <div class="pr-ph">${prodPhoto(p)}</div>
+      <div class="pr-main"><div class="pr-pr">${fmt(p.price)}</div><div class="pr-nt">${meta}</div></div>
+      <div class="pick-check">✓</div></div>`;}).join('');
+  const s=openSheet(`<h3>${t('pick_t')}</h3><div class="sub">${t('pick_p2')}</div>
+    <button class="btn btn-soft" id="selAll" style="margin-bottom:12px">${t('select_all')}</button>
+    ${rows}<button class="btn btn-in" id="go" style="margin-top:8px">${t('send_n')} (<span id="cnt">0</span>)</button>`);
+  const cnt=s.querySelector('#cnt');
+  s.querySelectorAll('[data-id]').forEach(r=>r.onclick=()=>{
+    const id=r.dataset.id;if(sel.has(id)){sel.delete(id);r.classList.remove('on');}else{sel.add(id);r.classList.add('on');}
+    cnt.textContent=sel.size;
+  });
+  let allOn=false;const selAll=s.querySelector('#selAll');
+  selAll.onclick=()=>{allOn=!allOn;sel.clear();s.querySelectorAll('[data-id]').forEach(r=>{if(allOn){sel.add(r.dataset.id);r.classList.add('on');}else r.classList.remove('on');});cnt.textContent=sel.size;selAll.textContent=allOn?t('clear_all'):t('select_all');};
+  s.querySelector('#go').onclick=()=>{
+    if(sel.size===0){toast(t('none_sel'));return;}
+    shareCatalog(null,items.filter(p=>sel.has(p.id)));
+  };
+}
+
 /* catalog picker (partial selection) */
 function openCatalogPicker(size){
   const items=S.products.filter(p=>p.size===size).sort((a,b)=>(a.qty<=0)-(b.qty<=0));if(!items.length)return;
@@ -691,7 +721,7 @@ async function drawCatalog(size,items){
   x.save();rr(x,20,20,W-40,head,0);x.clip();x.fillStyle='#F76C5E';rr(x,20,20,W-40,head+20,32);x.fill();x.restore();
   x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';
   x.font='600 30px "Be Vietnam Pro"';x.fillText(clip(x,shopName(),W-112),56,84);
-  x.font='800 70px "Baloo 2"';x.fillText('SIZE '+size,56,160);
+  x.font='800 70px "Baloo 2"';x.fillText(size?('SIZE '+size):t('catalog_title'),56,160);
   items.forEach((p,i)=>{
     const y=head+i*row;
     if(i>0){x.strokeStyle='#F0E4DC';x.lineWidth=1.5;x.beginPath();x.moveTo(56,y);x.lineTo(W-56,y);x.stroke();}
@@ -699,7 +729,8 @@ async function drawCatalog(size,items){
     if(imgs[i])cover(x,imgs[i],px,py,ps,ps,22);else{x.fillStyle='#FDE7E3';rr(x,px,py,ps,ps,22);x.fill();x.fillStyle='#F76C5E';x.font='70px "Baloo 2"';x.textAlign='center';x.textBaseline='middle';x.fillText('👕',px+ps/2,py+ps/2);}
     x.textAlign='left';x.textBaseline='alphabetic';
     const tx=px+ps+30,tw=W-tx-56;
-    x.fillStyle='#3D2B2E';x.font='600 34px "Be Vietnam Pro"';x.fillText(clip(x,p.note||(size),tw),tx,y+row/2-6);
+    const lab=size?(p.note||size):('Size '+p.size+(p.note?' · '+p.note:''));
+    x.fillStyle='#3D2B2E';x.font='600 34px "Be Vietnam Pro"';x.fillText(clip(x,lab,tw),tx,y+row/2-6);
     x.fillStyle='#F76C5E';x.font='800 50px "Baloo 2"';x.fillText(fmt(p.price),tx,y+row/2+52);
   });
   x.fillStyle='#8A7A7C';x.textAlign='center';x.font='500 27px "Be Vietnam Pro"';x.fillText('💛 '+shopName()+' · '+t('contact'),W/2,cv.height-44);
@@ -731,8 +762,9 @@ function sharePreview(blobP,name,text,subtitle){
 }
 function shareProduct(id){const p=S.products.find(x=>x.id===id);if(!p)return;
   sharePreview(drawSingle(p),'sanpham.png',shopName()+' · '+(p.note||'')+' · '+fmt(p.price));}
-function shareCatalog(size,items){items=items||S.products.filter(p=>p.size===size);if(!items.length)return;
-  sharePreview(drawCatalog(size,items),'catalog.png',shopName()+' · '+t('catalog_of')+' '+size,t('catalog_of')+' '+size+' · '+items.length);}
+function shareCatalog(size,items){items=items||(size?S.products.filter(p=>p.size===size):S.products);if(!items.length)return;
+  const title=size?(t('catalog_of')+' '+size):t('catalog_title');
+  sharePreview(drawCatalog(size,items),'catalog.png',shopName()+' · '+title,title+' · '+items.length);}
 
 /* ===== backup ===== */
 function doBackup(){
