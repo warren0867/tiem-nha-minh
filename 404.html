@@ -70,9 +70,8 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .card{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line);cursor:pointer;position:relative;}
   .card:active{transform:scale(.97);}
-  .card .ph{aspect-ratio:1;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;position:relative;}
+  .card .ph{aspect-ratio:1;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;}
   .card .ph img{width:100%;height:100%;object-fit:cover;}
-  .card .ph .pc{position:absolute;bottom:6px;right:6px;background:rgba(61,43,46,.6);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
   .card .body{padding:10px 12px 12px;}
   .card .nt{font-weight:500;font-size:12px;color:var(--ink-soft);margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:15px;}
   .card .pr{font-family:'Baloo 2';font-weight:700;font-size:17px;color:var(--primary);}
@@ -126,14 +125,6 @@
   .photo-pick .prev{width:74px;height:74px;border-radius:18px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line);}
   .photo-pick .prev img{width:100%;height:100%;object-fit:cover;}
   .photo-pick .pbtn{flex:1;}
-  .photos-row{display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;}
-  .photos-row::-webkit-scrollbar{display:none;}
-  .photos-row .thumb{position:relative;width:78px;height:78px;border-radius:18px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line);background:var(--primary-soft);}
-  .photos-row .thumb img{width:100%;height:100%;object-fit:cover;}
-  .photos-row .thumb .rm{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(61,43,46,.62);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
-  .photos-row .thumb.cover::after{content:'★ ';position:absolute;bottom:0;left:0;right:0;font-size:10px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(61,43,46,.55));text-align:center;padding:8px 0 2px;}
-  .photos-row .add{width:78px;height:78px;border-radius:18px;border:1.5px dashed var(--line);background:var(--surface);color:var(--primary);font-size:30px;flex:0 0 auto;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-  .photos-row .add:active{transform:scale(.94);}
   .stepper{display:flex;align-items:center;gap:14px;}
   .stepper button{width:54px;height:54px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);font-size:26px;font-family:'Baloo 2';color:var(--primary);cursor:pointer;}
   .stepper button:active{transform:scale(.92);}
@@ -217,7 +208,7 @@ const I18N={
   empty_t:"Chưa có mẫu nào",empty_p:"Đăng mẫu đầu tiên. Chọn size, chụp ảnh, nhập giá là xong.",empty_btn:"➕ Đăng mẫu đầu tiên",
   left:"Còn",out:"Hết",hide_out:"🙈 Ẩn hàng hết",show_out:"👁️ Hiện hàng hết",all_sold_hidden:"Tất cả đang hết hàng (đã ẩn).",
   new_item:"Đăng mẫu mới",edit_item:"Sửa mẫu",size:"Size",size_hint:"Chọn nhanh hoặc tự nhập",
-  photo:"Ảnh",take_photo:"📷 Chụp / chọn ảnh",photo_hint:"Thêm nhiều ảnh được (ảnh đầu là ảnh đại diện)",add_photo:"📷 Thêm ảnh",
+  photo:"Ảnh",take_photo:"📷 Chụp / chọn ảnh",
   price:"Giá bán",cost:"Giá vốn (nhập)",stock:"Số lượng",
   note:"Ghi chú (không bắt buộc)",note_ph:"đặc điểm, ghi nhớ…",
   save:"Lưu",saveedit:"Lưu",
@@ -246,7 +237,7 @@ const I18N={
   set_data:"Dữ liệu",set_backup:"💾 Lưu dự phòng (tải file)",set_restore:"📂 Khôi phục từ file",
   set_backup_h:"Nên lưu dự phòng thường xuyên. Xoá lịch sử trình duyệt sẽ mất dữ liệu.",
   set_reset:"🗑️ Xoá hết dữ liệu",confirm_reset:"Xoá TẤT CẢ? Không lấy lại được. Nên lưu dự phòng trước.",
-  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Nhiều ảnh",bulk_title:"Đăng nhiều ảnh cùng lúc",bulk_sub:"Chọn size & giá chung, chỉ sửa cái khác",bulk_price_all:"Giá chung",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
+  made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Nhiều mẫu",bulk_title:"Mỗi ảnh = 1 mẫu",bulk_sub:"Chọn nhiều ảnh, mỗi ảnh thành 1 mẫu. Size & giá chung, chỉ sửa cái khác.",bulk_price_all:"Giá chung",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
  ko:{nav_home:"홈",nav_prod:"상품",nav_book:"통장",nav_set:"설정",
   profit_est:"지금까지 번 돈 (대략)",profit_f:"통장 잔액 + 재고 매입가",
   cash_bal:"통장 잔액 (현금)",stock_cost:"재고 매입가",
@@ -259,7 +250,7 @@ const I18N={
   empty_t:"아직 상품이 없어요",empty_p:"첫 상품을 등록하세요. 사이즈 고르고 사진 찍고 가격만 넣으면 끝.",empty_btn:"➕ 첫 상품 등록",
   left:"남음",out:"품절",hide_out:"🙈 품절 숨기기",show_out:"👁️ 품절 보기",all_sold_hidden:"모두 품절이에요 (숨김 상태).",
   new_item:"새 상품 등록",edit_item:"상품 수정",size:"사이즈",size_hint:"빠른 선택 또는 직접 입력",
-  photo:"사진",take_photo:"📷 사진 찍기 / 선택",photo_hint:"여러 장 추가 가능 (첫 장이 대표 사진)",add_photo:"📷 사진 추가",
+  photo:"사진",take_photo:"📷 사진 찍기 / 선택",
   price:"판매가",cost:"매입가 (사입)",stock:"재고 수량",
   note:"비고 (선택)",note_ph:"특징·참고사항…",
   save:"등록",saveedit:"저장",
@@ -284,7 +275,7 @@ const I18N={
   set_data:"데이터",set_backup:"💾 백업 저장 (파일 다운로드)",set_restore:"📂 파일에서 복원",
   set_backup_h:"자주 백업하세요. 브라우저 기록을 지우면 데이터가 사라집니다.",
   set_reset:"🗑️ 전체 삭제",confirm_reset:"모두 삭제할까요? 복구 불가. 먼저 백업하세요.",
-  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"여러 장",bulk_title:"여러 장 한번에 등록",bulk_sub:"사이즈·가격을 한 번에 정하고 다른 것만 고치기",bulk_price_all:"일괄 가격",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
+  made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"여러 개 등록",bulk_title:"사진 1장 = 상품 1개",bulk_sub:"사진 여러 장 고르면 각각 상품으로 등록돼요. 사이즈·가격은 한 번에 정하고 다른 것만 수정.",bulk_price_all:"일괄 가격",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
 };
 const SIZES=['Newborn','70','80','90','100','110','120','130'];
 
@@ -307,9 +298,7 @@ function normalize(d){
     if(typeof p.price!=='number')p.price=0;
     if(p.note===undefined)p.note=p.name||'';
     if(!p.size)p.size='-';
-    if(!Array.isArray(p.photos))p.photos=p.photo?[p.photo]:[];
-    p.photos=p.photos.filter(Boolean);
-    p.photo=p.photos[0]||null;
+    if(!p.photo&&Array.isArray(p.photos))p.photo=p.photos[0]||null;
   });
   return d;
 }
@@ -404,7 +393,7 @@ function renderProd(){
     const cards=items.map(p=>{
       const outv=p.qty<=0;
       return `<div class="card" data-act="${p.id}">
-        <div class="ph">${prodPhoto(p)}${p.photos&&p.photos.length>1?`<span class="pc">📷 ${p.photos.length}</span>`:''}</div>
+        <div class="ph">${prodPhoto(p)}</div>
         ${outv?`<div class="badge soldout">${t('out')}</div>`:''}
         <button class="share-fab" data-share="${p.id}">📤</button>
         <div class="body">${p.note?`<div class="nt">${esc(p.note)}</div>`:`<div class="nt"></div>`}<div class="pr">${fmt(p.price)}</div>
@@ -497,7 +486,7 @@ function askConfirm(msg,btnLabel,cb){
 /* product form */
 function openForm(id){
   const p=id?S.products.find(x=>x.id===id):null;
-  let photos=p?(p.photos||(p.photo?[p.photo]:[])).slice():[], size=p?p.size:'';
+  let photo=p?p.photo:null, size=p?p.size:'';
   const initCost=p?p.cost:(S.settings.defaultCost||'');
   const chips=SIZES.map(s=>`<div class="sp ${size===s?'on':''}" data-sp="${s}">${s}</div>`).join('');
   const s=openSheet(`
@@ -505,8 +494,8 @@ function openForm(id){
     <div class="field"><label>${t('size')}</label><div class="size-pick">${chips}</div>
       <input type="text" id="f_size" placeholder="${t('size_hint')}" value="${p?esc(p.size):''}"></div>
     <div class="field"><label>${t('photo')}</label>
-      <div class="photos-row" id="photoRow"></div>
-      <div class="hint">${t('photo_hint')}</div></div>
+      <div class="photo-pick"><div class="prev" id="prev">${photo?`<img src="${photo}">`:'👕'}</div>
+      <button class="btn btn-soft pbtn" id="pick">${t('take_photo')}</button></div></div>
     <div class="two">
       <div class="field"><label>${t('price')}</label><input type="number" id="f_price" inputmode="numeric" value="${p?p.price:''}"></div>
       <div class="field"><label>${t('cost')}</label><input type="number" id="f_cost" inputmode="numeric" value="${initCost}"></div>
@@ -516,14 +505,8 @@ function openForm(id){
     <button class="btn btn-primary" id="ok">${p?t('saveedit'):t('save')}</button>`);
   s.querySelectorAll('[data-sp]').forEach(el=>el.onclick=()=>{size=el.dataset.sp;s.querySelector('#f_size').value=size;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===el));});
   s.querySelector('#f_size').oninput=e=>{size=e.target.value;s.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x.dataset.sp===size));};
-  function drawPhotos(){
-    const row=s.querySelector('#photoRow');
-    row.innerHTML=photos.map((ph,i)=>`<div class="thumb${i===0?' cover':''}"><img src="${ph}"><button class="rm" data-rm="${i}">×</button></div>`).join('')
-      +`<button class="add" id="addPhoto" title="${t('add_photo')}">＋</button>`;
-    row.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.rm,1);drawPhotos();});
-    row.querySelector('#addPhoto').onclick=()=>pickPhotos(ds=>{photos=photos.concat(ds);drawPhotos();});
-  }
-  drawPhotos();
+  const prev=s.querySelector('#prev');
+  s.querySelector('#pick').onclick=()=>pickPhoto(d=>{photo=d;prev.innerHTML=`<img src="${photo}">`;});
   s.querySelector('#ok').onclick=()=>{
     size=(s.querySelector('#f_size').value.trim())||size;
     const price=parseInt(s.querySelector('#f_price').value)||0;
@@ -532,17 +515,15 @@ function openForm(id){
     const note=s.querySelector('#f_note').value.trim();
     if(!size){toast(t('need_size'));return;}
     if(price<=0){toast(t('need_price'));return;}
-    if(p){p.size=size;p.price=price;p.cost=cost;p.qty=qty;p.note=note;p.photos=photos;p.photo=photos[0]||null;save();closeSheet();render();toast(t('saved_toast'));}
-    else{S.products.unshift({id:uid(),size,price,cost,qty,note,photos,photo:photos[0]||null,createdAt:Date.now()});save();closeSheet();render();toast(t('added_toast'));}
+    if(p){p.size=size;p.price=price;p.cost=cost;p.qty=qty;p.note=note;p.photo=photo;save();closeSheet();render();toast(t('saved_toast'));}
+    else{S.products.unshift({id:uid(),size,price,cost,qty,note,photo,createdAt:Date.now()});save();closeSheet();render();toast(t('added_toast'));}
   };
 }
 
 /* actions */
 function openActions(id){
   const p=S.products.find(x=>x.id===id);if(!p)return;
-  const strip=(p.photos&&p.photos.length)?`<div class="photos-row" style="margin-bottom:14px">${p.photos.map(x=>`<div class="thumb"><img src="${x}"></div>`).join('')}</div>`:'';
   const s=openSheet(`<h3>${esc(p.note||(t('size')+' '+p.size))}</h3><div class="sub">${esc(p.size)} · ${fmt(p.price)} · ${t('left')} ${p.qty}</div>
-    ${strip}
     <button class="btn btn-primary" id="a_sell">${t('act_sell')}</button>
     <button class="btn btn-soft" id="a_share">${t('act_share')}</button>
     <button class="btn btn-soft" id="a_stock">${t('act_addstock')}</button>
@@ -655,8 +636,6 @@ function compressFile(file){return new Promise(res=>{const img=new Image(),rd=ne
     img.onerror=()=>res(null);img.src=rd.result;};rd.onerror=()=>res(null);rd.readAsDataURL(file);});}
 function pickPhoto(cb){const fp=document.getElementById('filePick');fp.value='';
   fp.onchange=async()=>{const f=fp.files[0];if(!f)return;const d=await compressFile(f);if(d)cb(d);};fp.click();}
-function pickPhotos(cb){const bp=document.getElementById('bulkPick');bp.value='';
-  bp.onchange=async()=>{const files=[...bp.files];if(!files.length)return;const ds=(await Promise.all(files.map(compressFile))).filter(Boolean);if(ds.length)cb(ds);};bp.click();}
 function openBulkAdd(){const bp=document.getElementById('bulkPick');bp.value='';
   bp.onchange=async()=>{const files=[...bp.files];if(!files.length)return;
     openSheet(`<h3>${t('bulk_title')}</h3><div class="spin"></div><div style="text-align:center;color:var(--ink-soft);font-size:13px">${t('processing')}</div>`);
@@ -684,7 +663,7 @@ function buildBulkSheet(photos){
     size=(s.querySelector('#b_size').value.trim())||size;
     if(!size){toast(t('need_size'));return;}
     const cost=S.settings.defaultCost||0,news=[];
-    s.querySelectorAll('.bprice').forEach(inp=>{const price=parseInt(inp.value)||0;const ph=photos[+inp.dataset.i];if(price>0)news.push({id:uid(),size,price,cost,qty:1,note:'',photo:ph,photos:ph?[ph]:[],createdAt:Date.now()});});
+    s.querySelectorAll('.bprice').forEach(inp=>{const price=parseInt(inp.value)||0;if(price>0)news.push({id:uid(),size,price,cost,qty:1,note:'',photo:photos[+inp.dataset.i],createdAt:Date.now()});});
     if(!news.length){toast(t('need_price'));return;}
     S.products=news.concat(S.products);save();closeSheet();render();
     toast(S.settings.lang==='ko'?news.length+'개 등록됨 ✓':'Đã đăng '+news.length+' mẫu ✓');
