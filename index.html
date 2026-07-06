@@ -236,6 +236,8 @@ const I18N={
   set_dcost:"Giá vốn mặc định",set_dcost_h:"Tự điền khi đăng mẫu mới. Khác thì sửa lại.",
   set_data:"Dữ liệu",set_backup:"💾 Lưu dự phòng (tải file)",set_restore:"📂 Khôi phục từ file",
   set_backup_h:"Nên lưu dự phòng thường xuyên. Xoá lịch sử trình duyệt sẽ mất dữ liệu.",
+  set_storage:"Dung lượng lưu trữ",storage_h:"Ảnh sản phẩm chiếm nhiều nhất. Gần đầy thì lưu dự phòng rồi xoá sản phẩm cũ.",
+  save_full:"⚠️ Hết dung lượng! Lưu dự phòng rồi xoá sản phẩm cũ nhé",
   set_reset:"🗑️ Xoá hết dữ liệu",confirm_reset:"Xoá TẤT CẢ? Không lấy lại được. Nên lưu dự phòng trước.",
   made:"Làm cho vợ yêu 💛",backup_t:"Đã lưu file dự phòng",restored_t:"Đã khôi phục ✓",reset_t:"Đã xoá hết",bad_file:"File không đúng",cancel:"Huỷ",del_btn:"Xoá",reset_btn:"Xoá hết",bulk_add:"Đăng hàng loạt",bulk_title:"Đăng hàng loạt",bulk_sub:"Mỗi ảnh = 1 mẫu. Size, giá vốn, tồn kho dùng chung; giá bán nhập riêng.",bulk_price_all:"Giá bán (chung)",bulk_price_h:"Điền vào tất cả ảnh. Giá khác thì sửa ở dưới.",apply:"Áp dụng",save_all:"Lưu tất cả",processing:"Đang xử lý ảnh…",price_ph:"Giá"},
  ko:{nav_home:"홈",nav_prod:"상품",nav_book:"통장",nav_set:"설정",
@@ -274,6 +276,8 @@ const I18N={
   set_dcost:"기본 매입가",set_dcost_h:"새 상품 등록할 때 자동으로 채워져요. 다르면 그때 수정.",
   set_data:"데이터",set_backup:"💾 백업 저장 (파일 다운로드)",set_restore:"📂 파일에서 복원",
   set_backup_h:"자주 백업하세요. 브라우저 기록을 지우면 데이터가 사라집니다.",
+  set_storage:"저장 공간",storage_h:"상품 사진이 대부분을 차지해요. 거의 차면 백업 후 오래된 상품을 지우세요.",
+  save_full:"⚠️ 저장 공간 부족! 백업 후 오래된 상품을 지워주세요",
   set_reset:"🗑️ 전체 삭제",confirm_reset:"모두 삭제할까요? 복구 불가. 먼저 백업하세요.",
   made:"와이프를 위해 💛",backup_t:"백업 파일 저장됨",restored_t:"복원됨 ✓",reset_t:"전체 삭제됨",bad_file:"파일이 올바르지 않아요",cancel:"취소",del_btn:"삭제",reset_btn:"전체 삭제",bulk_add:"일괄등록",bulk_title:"일괄등록",bulk_sub:"사진 1장 = 상품 1개. 사이즈·매입가·재고는 공통이고, 판매가만 따로 넣어요.",bulk_price_all:"판매가 (일괄)",bulk_price_h:"각 사진에 채워져요. 다른 가격은 아래에서 수정.",apply:"적용",save_all:"전부 저장",processing:"사진 처리 중…",price_ph:"가격"}
 };
@@ -319,7 +323,8 @@ function migrate(){
   }catch(e){}
   return null;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('⚠️ '+(S.settings.lang==='ko'?'저장 오류':'Lưu lỗi'));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(t('save_full'));}}
+function storageInfo(){const used=(localStorage.getItem(KEY)||'').length*2,limit=5*1024*1024;return{used,limit,pct:Math.min(100,Math.round(used/limit*100))};}
 function t(k){return (I18N[S.settings.lang]||I18N.vi)[k]||k;}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function fmt(n){n=Math.round(n||0);const c=S.settings.currency;const s=Math.abs(n).toLocaleString('en-US');return (n<0?'-':'')+(c==='₫'?s+'₫':'₩'+s);}
@@ -459,6 +464,12 @@ function renderSet(){
       <button class="btn btn-soft" id="bk">${t('set_backup')}</button>
       <button class="btn btn-soft" id="rs">${t('set_restore')}</button>
       <div class="hint" style="margin:8px 2px 0">${t('set_backup_h')}</div>
+    </div>
+    <div class="field" style="margin-top:24px"><label>${t('set_storage')}</label>
+      ${(()=>{const si=storageInfo(),warn=si.pct>=80;return`
+      <div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${si.pct}%;border-radius:6px;background:${warn?'#EF4444':'var(--primary)'}"></div></div>
+      <div class="hint" style="margin:6px 2px 0">${(si.used/1024/1024).toFixed(2)} MB / ~5 MB (${si.pct}%)${warn?' ⚠️':''}</div>`;})()}
+      <div class="hint" style="margin:4px 2px 0">${t('storage_h')}</div>
     </div>
     <button class="btn btn-danger" id="rst" style="margin-top:18px">${t('set_reset')}</button>
     <div style="text-align:center;color:var(--ink-soft);font-size:12px;margin-top:18px">${t('made')} · v3</div>`;
